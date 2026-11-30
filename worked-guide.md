@@ -1,6 +1,6 @@
 # A worked guide to the Poincaré conjecture
 
-Imagine trying to pull a loop tight without lifting it from the space it lies in. On a two-sphere the loop can contract. On the surface of a torus, there are loops that cannot. The Poincaré conjecture asks what happens when this test is applied to a closed three-dimensional manifold. The table follows the proof and outlines exercises for each stage. The worked exercise below develops the retraction used in the connected-sum argument. [Clay overview](https://www.claymath.org/millennium/poincare-conjecture/) · [Proof and formalization map](proof-map.md)
+Imagine trying to pull a loop tight without lifting it from the space it lies in. On a two-sphere the loop can contract. On the surface of a torus, there are loops that cannot. In John Milnor’s official description, the Poincaré conjecture says that every closed, simply connected three-dimensional manifold is homeomorphic to the three-sphere. The table follows the proof and outlines exercises for each stage. The worked exercise below develops the retraction used in the connected-sum argument. [Clay overview](https://www.claymath.org/millennium/poincare-conjecture/) · [Proof and formalization map](proof-map.md)
 
 | Chapter | Worked example | Reading |
 | --- | --- | --- |
