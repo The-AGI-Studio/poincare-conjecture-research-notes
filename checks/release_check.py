@@ -1,6 +1,7 @@
 # Checks the exact README opening bytes, existence and literal mentions of listed relative paths,
-# and the pinned Lean replay output. It does not validate link syntax, rendered links, or fragment
-# IDs. The lane and independent reviewer check rendered links signed out.
+# and the pinned Lean replay output. The companion tests check five exact research permalinks and
+# the surgery-cap results row. These checks do not validate link syntax, targets on GitHub, rendered
+# links, or fragment IDs. Those are checked separately in a signed-out browser.
 
 from pathlib import Path
 from subprocess import run

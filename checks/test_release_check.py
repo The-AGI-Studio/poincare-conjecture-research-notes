@@ -1,4 +1,4 @@
-"""Controls for the fixed opening and explicit relative-path list."""
+"""Controls for the fixed opening, relative paths, and front-page permalinks."""
 
 import tempfile
 import unittest
@@ -14,6 +14,37 @@ DISCLOSURES = (
     b"No solution is claimed.",
     b"No human mathematician has reviewed this exposition.",
 )
+
+
+PINNED_RESEARCH_REVISIONS = {
+    "notes/README.md": "9affa970ae8179c72bbbcc03db36816a74329958",
+    "three-ball-and-three-sphere.md": "82c39717851dde09cfef48121d153c908bfa84e2",
+    "statement-comparison.md": "bb53d1f380585dac0809394da0af8ae4b042c1e6",
+    "notes/path-cost-near-a-surgery-cap.md": "d564aa5495642e7f13fcf8861b8df1168ac270f3",
+    "sources.md": "d564aa5495642e7f13fcf8861b8df1168ac270f3",
+}
+RESEARCH_URL = "https://github.com/The-AGI-Studio/poincare-conjecture-research-notes"
+SURGERY_NOTE = "notes/path-cost-near-a-surgery-cap.md"
+
+
+class FrontPageReadingTests(unittest.TestCase):
+    def setUp(self):
+        self.readme = (release_check.ROOT / "README.md").read_text(encoding="utf-8")
+
+    def test_each_research_note_uses_its_inspected_revision(self):
+        for path, revision in PINNED_RESEARCH_REVISIONS.items():
+            with self.subTest(path=path):
+                self.assertEqual(self.readme.count(f"{RESEARCH_URL}/blob/{revision}/{path})"), 1)
+                self.assertNotIn(f"{RESEARCH_URL}/blob/research/{path})", self.readme)
+        self.assertIn(f"{RESEARCH_URL}/tree/research)", self.readme)
+
+    def test_the_surgery_note_is_in_the_results_table(self):
+        _, table_and_following = self.readme.split("### Results and examples", maxsplit=1)
+        table, _ = table_and_following.split("## How to check", maxsplit=1)
+        rows = [line for line in table.splitlines() if line.startswith("|") and SURGERY_NOTE in line]
+        self.assertEqual(len(rows), 1)
+        self.assertEqual(self.readme.count(SURGERY_NOTE), 1)
+        self.assertIn("Cited lemma exposition and exact 1D finite calculation", rows[0])
 
 
 class OpeningTests(unittest.TestCase):
