@@ -18,6 +18,8 @@ Checked on 30 November 2026. The audit covered all 19 external URLs in Cycle 1. 
 | [John Morgan and Gang Tian, Ricci Flow and the Poincaré Conjecture](https://www.claymath.org/resource/ricci-flow-and-the-poincare-conjecture/) · 2007 | Published Clay/AMS monograph, publisher record | Complete Poincaré exposition, with surgery in Part III and finite extinction in Part IV. |
 | [Huai-Dong Cao and Xi-Ping Zhu, Hamilton–Perelman’s Proof of the Poincaré Conjecture and the Geometrization Conjecture](https://arxiv.org/abs/math/0612069) · 3 Dec 2006 | Revised author preprint of their published 2006 exposition | A detailed account of the broader geometrization argument. The unavailable publisher PDF is excluded. |
 | [Allen Hatcher, Algebraic Topology](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf) · 2002 | Author-hosted textbook | Chapter 1 covers free products and van Kampen. Sections 3.3 and 4.2 cover duality and the Hurewicz and Whitehead tools used in our classical comparison. |
+| [Peter Topping, Applications of Hamilton’s Compactness Theorem for Ricci Flow](https://warwick.ac.uk/fac/sci/maths/people/staff/peter_topping/papers/parkcity2016.pdf) · 2016 | Lecture notes | Lecture 1 gives the round shrinking sphere and introduces the neckpinch model. |
+| [Sigurd Angenent and Dan Knopf, An Example of Neckpinching for Ricci Flow](https://people.math.wisc.edu/~angenent/preprints/MRLrevision2.pdf) · 2004 | Refereed paper, Mathematical Research Letters, author-hosted copy | Theorem 1.1 gives neckpinching examples on spheres. |
 
 ## The formalization and its verification
 

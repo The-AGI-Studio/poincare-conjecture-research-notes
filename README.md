@@ -15,5 +15,6 @@ The Poincaré conjecture is settled. Grigori Perelman solved it in three preprin
 - [Proof and formalization map](proof-map.md) gives the exact statement and traces the source for each major step.
 - [Chapter plan and first worked step](worked-guide.md) starts with the algebra used to rule out nontrivial pieces when the fundamental group is trivial.
 - [How the factors survive reconstruction](reconstructing-the-manifold.md) works a free-product example and extends the Lean check.
+- [Round three-sphere under Ricci flow](round-sphere.md) derives an exact extinction time and shows where general flows need surgery.
 - [Lean source](lean/retract.lean) includes the candidate lemma, an axiom check, and a counterexample to dropping its key assumption.
 - [Licence](LICENSE.md) covers the original notes and code.
