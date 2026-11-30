@@ -66,3 +66,5 @@ The [explanation map](explanation-map.md) shows which chapters cover each step a
   Lean checked the product comparison behind the floor, all four exact examples, and the failure of the unadjusted floor.
 - **Cycle 30.** [Where to read each step of the proof](explanation-map.md) \
   The map follows ten steps from the statement to the sphere and identifies three gaps for readers.
+- **Cycle 31.** [How much the sum overcounts the restart effect](pairwise-restart-effects.md) \
+  The pairwise bound is exact for two effects. The three-effect example needs a triple-product correction of 1/120.
