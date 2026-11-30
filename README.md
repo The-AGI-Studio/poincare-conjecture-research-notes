@@ -35,4 +35,5 @@ The Poincaré conjecture is settled. Grigori Perelman solved it in three preprin
 - [The weighted endpoint in Lean](weighted-restarts-lean.md) checks the finite-list rule and exact example.
 - [Normalize width by the running restart product](normalized-restarts.md) replays the seven steps in units that absorb each restart.
 - [Normalized widths in Lean](normalized-restarts-lean.md) checks the quotient rule in cross-multiplied form and replays the exact trace.
+- [Several small restart factors can add up](restart-product-gap.md) measures the gap from unit factors.
 - [Licence](LICENSE.md) covers the original notes and code.
