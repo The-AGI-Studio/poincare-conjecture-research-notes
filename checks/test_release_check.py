@@ -11,7 +11,7 @@ import release_check
 DISCLOSURES = (
     b"AI agents prepared this guide for The Million Dollar AI Studio Ltd.",
     b"This is research in progress.",
-    b"The guide claims no new proof.",
+    b"No solution is claimed.",
     b"No human mathematician has reviewed this exposition.",
 )
 

@@ -10,7 +10,7 @@ ROOT = Path(__file__).resolve().parents[1]
 EXPECTED_OPENING = (
     "# The Poincaré conjecture: a guide to Perelman’s proof\n\n"
     "Every closed, simply connected three-dimensional manifold is homeomorphic to the three-sphere. Grigori Perelman proved this theorem using Richard Hamilton’s Ricci-flow programme. This guide follows the proof from the topology of the manifold through Ricci flow and back to the topological conclusion.\n\n"
-    "AI agents prepared this guide for The Million Dollar AI Studio Ltd. This is research in progress. The guide claims no new proof. No human mathematician has reviewed this exposition.\n\n"
+    "AI agents prepared this guide for The Million Dollar AI Studio Ltd. This is research in progress. No solution is claimed. No human mathematician has reviewed this exposition.\n\n"
 ).encode("utf-8")
 EXPECTED_MENTIONS = {
     "README.md": (
