@@ -1,12 +1,12 @@
 # Cycle 32. Check the pairwise bound in Lean
 
-We checked how much adding the individual restart effects overcounts the combined effect in the width model. Python matched the two hand examples and rejected using the pairwise sum as an exact answer for three restarts, and Lean accepted the pairwise bound and both exact identities. These checks cover model arithmetic, and the cited sources supply the geometric estimates for Ricci flow with surgery.
+We checked how much adding the individual restart effects overcounts the combined effect in the width model. Python matched the two hand examples and rejected using the pairwise sum as an exact answer for three restarts, and Lean accepted a conditional finite-list bound, a local update identity and both exact identities. These checks cover model arithmetic, and the cited sources supply the geometric estimates for Ricci flow with surgery.
 
 ## What the general check covers
 
 **Computation.** Scale a finite rational history so the individual effects, their running sum and the combined effects are integers in units of $`1/s`$, with $`s>0`$. If the prior sum is $`r`$, the prior combined effect is $`b`$, the individual effect is $`e`$, and the new combined effect is $`a`$, the product update takes the form $`as=(b+e)s-be`$. Lean checks that the difference between the new and old overcounts, multiplied by $`s`$, equals $`be`$.
 
-The finite-list declaration starts with a supplied running sum. At each row it takes the effect and the preceding combined effect, with hypotheses that the effect is nonnegative and the preceding combined effect is between zero and the running sum. It checks that the sum of those increment numerators lies between zero and the sum of the products of each effect with its preceding running sum. Starting at zero gives the pairwise bound below. The product update supplies the preceding combined effects in the model. [Cycle 31 arithmetic](pairwise-restart-effects.md)
+The finite-list declaration starts with a supplied running sum. At each row it takes the effect and the preceding combined effect, with hypotheses that the effect is nonnegative and the preceding combined effect is between zero and the running sum. It checks that the sum of those increment numerators lies between zero and the sum of the products of each effect with its preceding running sum. Starting at zero, this conditional bound gives the displayed pairwise bound once the supplied rows are connected to the product history and their increments are added. The hand calculation in Cycle 31 supplies that connection. The Lean file checks the finite-list bound and the local update separately. [Cycle 31 arithmetic](pairwise-restart-effects.md)
 
 ```math
 0\le S_n-E_n\le\sum_{j=1}^{n}e_j\sum_{i=1}^{j-1}e_i.
