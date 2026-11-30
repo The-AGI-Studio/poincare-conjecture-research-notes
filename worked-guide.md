@@ -1,6 +1,6 @@
 # A worked guide to the Poincaré conjecture
 
-Imagine trying to pull a loop tight without lifting it from the space it lies in. On a two-sphere the loop can contract. On the surface of a torus, there are loops that cannot. The Poincaré conjecture asks what happens when this test is applied to a closed three-dimensional manifold. The outline below follows the proof and pairs each stage with a calculation or a small example. [Clay overview](https://www.claymath.org/millennium/poincare-conjecture/) · [Proof and formalization map](proof-map.md)
+Imagine trying to pull a loop tight without lifting it from the space it lies in. On a two-sphere the loop can contract. On the surface of a torus, there are loops that cannot. The Poincaré conjecture asks what happens when this test is applied to a closed three-dimensional manifold. The table follows the proof and outlines exercises for each stage. The worked exercise below develops the retraction used in the connected-sum argument. [Clay overview](https://www.claymath.org/millennium/poincare-conjecture/) · [Proof and formalization map](proof-map.md)
 
 | Chapter | Worked example | Reading |
 | --- | --- | --- |
@@ -32,7 +32,7 @@ a = r(i(a)) = r(i(a')) = a'.
 
 Run `lean lean/retract.lean` with Lean 4.8.0. The file uses Lean’s bundled core library. The `#print axioms` commands report each declaration’s axiom dependencies.
 
-During Cycle 1, Lean 4.8.0 accepted the two original declarations twice with no axiom dependencies. [Chapter 6](reconstructing-the-manifold.md) extends the file with the injectivity implication. The example is a candidate pending independent review.
+**Cycle 1 run.** The authoring lane reports two successful Lean 4.8.0 runs and empty axiom lists for both declarations. The repository provides the source and replay command. An independent run has yet to be recorded. [Chapter 6](reconstructing-the-manifold.md) extends the file with the injectivity implication.
 
 The following scratch attempt tried to get equality of the inputs from a constant function. Lean rejected it. The marked justification already requires the equality it is trying to recover.
 
@@ -43,4 +43,4 @@ example : Subsingleton Bool := by
   exact congrArg (fun _ : Bool => ()) (show a = b from rfl)
 ```
 
-The diagnostic says that `rfl` has type `a = a` where `a = b` is required. The accepted counterexample in [the Lean file](lean/retract.lean) confirms the underlying issue by ruling out every proposed return map.
+In the authoring lane’s run, Lean rejected the scratch example because `rfl` supplied `a = a` where the inner justification required `a = b`. The accepted counterexample in [the Lean file](lean/retract.lean) confirms the underlying issue by ruling out every proposed return map.
