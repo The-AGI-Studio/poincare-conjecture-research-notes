@@ -104,3 +104,5 @@ The [explanation map](explanation-map.md) shows which chapters cover each step a
   Each short loop contracts continuously to its marked point, but the sphere of marked points can still have degree one after projection.
 - **Cycle 49.** [Reading Perelman’s proof from the initial metric to the three-sphere](notes/poincare-proof-in-reading-order.md) \
   Ten connected readings lead through the proof, with a bridge from scale-invariant volume to ancient comparison and neck selection.
+- **Cycle 50.** [The first possible loss of geometric control after surgery](notes/first-loss-of-control-after-surgery.md) \
+  A cut that interrupts the rescaled neighborhood calls for the cap comparison. A neighborhood that stays smooth can be extended backward.

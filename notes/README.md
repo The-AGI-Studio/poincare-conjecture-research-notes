@@ -40,6 +40,7 @@ This guide explains why certain paths from a Ricci-flow surgery cap exceed Perel
 | --- | --- | --- |
 | [What changes when a neck is cut](../neck-surgery.md) | Compares separating and nonseparating cuts and counts cap sites. | The incidence model gives no geometric control of a cap. |
 | [From the neck cutoff to a new cap](../restart-after-a-cut.md) | Follows the surgery inputs and illustrates the cubic scale of discarded volume. | The cylinder calculation does not give the volume estimate for an actual surgery. |
+| [The first possible loss of geometric control after surgery](first-loss-of-control-after-surgery.md) | Follows the cap and ancient-limit cases of the continuation argument. | The window example tests rescaling. The geometric curvature estimates remain cited. |
 | [The evolving cap and the next smooth interval](../cap-comparison-and-continuation.md) | Explains the local cap comparison, its early-removal alternative and the continuation argument. | The scale example does not establish noncollapsing. |
 | [Length and time scales of a cap in Lean](../cap-comparison-window-lean.md) | Checks linear radius scaling and quadratic time scaling in an exact example. | It does not check cap geometry or the lifetime of a real cap. |
 | [Why a fresh surgery cap is too costly for some path comparisons](path-cost-near-a-surgery-cap.md) | Explains how the cap and terminal curvature estimates exclude certain routes from a low-cost comparison. | The exact line calculation illustrates the time weight. The geometric estimates remain cited. |
