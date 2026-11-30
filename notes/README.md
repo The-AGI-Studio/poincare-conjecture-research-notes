@@ -51,6 +51,7 @@ This guide explains why certain paths from a Ricci-flow surgery cap exceed Perel
 | Read | What it shows | Where it stops |
 | --- | --- | --- |
 | [Why a width estimate can force finite extinction](../finite-extinction.md) | Works an integrating-factor calculation and states what must survive surgery. | The example does not show that all components of a real flow disappear. |
+| [Contracting a family of short loops](contracting-a-family-of-short-loops.md) | Writes the simultaneous geodesic contraction and shows why the sphere of marked points matters. | The octahedron computation checks a chain calculation. The hypotheses for a real flow remain cited. |
 | [Curve shrinking and the finite-extinction argument](curve-shrinking-and-finite-extinction.md) | Connects the corrected length and curvature estimates to the surviving loop-family width. | Existence and continuous deformation of the geometric family require the cited proof. |
 | [Transporting a loop family and its width across a cut](../carrying-width-through-surgery.md) | Explains the one-sided width estimate and computes a two-interval example. | The deformation of an entire family is supplied by the cited theorem. |
 | [Width across zero, one and two restarts](../width-restarts.md) | Compares three finite histories using the same adjusted bound. | A test of restart histories does not supply the geometric jump inequality. |

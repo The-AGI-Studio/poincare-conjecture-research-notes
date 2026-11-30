@@ -100,3 +100,5 @@ The [explanation map](explanation-map.md) shows which chapters cover each step a
   The later discard restores two factors, and undoing the earlier cap restores a third.
 - **Cycle 47.** [Curve shrinking and the finite-extinction argument](notes/curve-shrinking-and-finite-extinction.md) \
   The corrected family estimate uses both initial length and initial total curvature, and a scalar example detects the omitted term.
+- **Cycle 48.** [Contracting a family of short loops](notes/contracting-a-family-of-short-loops.md) \
+  Each short loop contracts continuously to its marked point, but the sphere of marked points can still have degree one after projection.
