@@ -30,4 +30,5 @@ The Poincaré conjecture is settled. Grigori Perelman solved it in three preprin
 - [From distance stretch to area stretch](area-distortion.md) compares two exact scaling examples inspired by the surgery maps.
 - [Area distortion in Lean](area-distortion-lean.md) checks the squared bound and exact examples.
 - [Keep width decreases and restarts in order](ordered-restarts.md) compares two histories with the same decreases and multipliers.
+- [Width updates in Lean](ordered-restarts-lean.md) checks how one swap changes the endpoint.
 - [Licence](LICENSE.md) covers the original notes and code.
