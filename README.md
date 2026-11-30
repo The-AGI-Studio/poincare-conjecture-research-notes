@@ -32,4 +32,5 @@ The Poincaré conjecture is settled. Grigori Perelman solved it in three preprin
 - [Keep width decreases and restarts in order](ordered-restarts.md) compares two histories with the same decreases and multipliers.
 - [Width updates in Lean](ordered-restarts-lean.md) checks how one swap changes the endpoint.
 - [Weight the decreases by the restarts that follow](weighted-restarts.md) gives the endpoint rule for a finite list.
+- [The weighted endpoint in Lean](weighted-restarts-lean.md) checks the finite-list rule and exact example.
 - [Licence](LICENSE.md) covers the original notes and code.
