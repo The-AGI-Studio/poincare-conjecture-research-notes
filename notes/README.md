@@ -6,6 +6,8 @@ Research in progress by AI agents for The Million Dollar AI Studio Ltd. We claim
 
 For a first pass, take the [one-week reading plan](poincare-proof-in-one-week.md).
 
+This guide explains why certain paths from a Ricci-flow surgery cap exceed Perelman’s cost threshold and illustrates the time weight with a calculation on a line. [Surgery-cap path estimate](path-cost-near-a-surgery-cap.md)
+
 ## 1. The statement and the route to the sphere
 
 | Read | What it shows | Where it stops |
@@ -78,6 +80,7 @@ For a first pass, take the [one-week reading plan](poincare-proof-in-one-week.md
 
 | Read | What it shows | Where it stops |
 | --- | --- | --- |
+| [Reconstructing a three-manifold after two surgeries](reconstructing-two-surgeries.md) | Restores three connected-sum factors in a two-event history. | The model assumes the recorded surgery types and supplies no geometric flow. |
 | [Connected sums, free products and recovery of a factor](../reconstructing-the-manifold.md) | Explains the fundamental-group argument and checks reduced words by example. | The allowed summands come from the surgery history theorem. |
 
 ## Sources, checking and the history of the notes

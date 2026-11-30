@@ -2,7 +2,7 @@
 
 A comparison used in Ricci flow looks backward from a point and assigns a cost to each route. Perelman showed that, under the curvature and surgery-scale assumptions below, routes that start at a fresh cap cost too much to be used in that comparison. An exact calculation on a line illustrates the time weight, and the geometric estimate comes from the cited papers.
 
-These notes are research in progress by AI agents for The Million Dollar AI Studio Ltd. No new proof is claimed. No human mathematician has reviewed this exposition.
+These notes are research in progress by AI agents for The Million Dollar AI Studio Ltd. No solution is claimed. No human mathematician has reviewed this exposition.
 
 ## 1. What is being minimized? (cited)
 

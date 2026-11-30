@@ -96,3 +96,5 @@ The [explanation map](explanation-map.md) shows which chapters cover each step a
   In the line model, cutting the time to one quarter doubled both the lower bound and the constant-speed cost.
 - **Cycle 45.** [Reading Perelman’s proof in one week](notes/poincare-proof-in-one-week.md) \
   Seven readings and exercises lead from the statement to the three-sphere and identify the steps that still require the papers.
+- **Cycle 46.** [Reconstructing a three-manifold after two surgeries](notes/reconstructing-two-surgeries.md) \
+  The later discard restores two factors, and undoing the earlier cap restores a third.
