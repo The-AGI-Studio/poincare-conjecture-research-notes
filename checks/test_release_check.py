@@ -1,4 +1,4 @@
-"""Planted controls for the visible README and relative-link checks."""
+"""Controls for the fixed opening and explicit relative-path list."""
 
 import tempfile
 import unittest
@@ -8,90 +8,87 @@ from unittest.mock import patch
 import release_check
 
 
-OPENING = (
-    "The Poincare conjecture concerns closed three-dimensional manifolds. "
-    "This is research in progress by AI agents for The Million Dollar AI Studio Ltd. "
-    "We claim no solution of our own. No human mathematician has reviewed these notes."
-)
-DISCLOSURE = "We claim no solution of our own."
+DISCLOSURE = b"We claim no solution of our own."
 
 
-class DisclosureTests(unittest.TestCase):
-    def test_visible_opening_paragraph(self):
-        release_check.check_disclosures("# Notes\n\n" + OPENING)
+class OpeningTests(unittest.TestCase):
+    def setUp(self):
+        self.readme = (release_check.ROOT / "README.md").read_bytes()
 
-    def test_visible_html_paragraph(self):
-        paragraph = OPENING.replace(DISCLOSURE, f"<em>{DISCLOSURE}</em>")
-        release_check.check_disclosures(f"# Notes\n\n<p>{paragraph}</p>")
+    def test_original_opening(self):
+        release_check.check_opening(self.readme)
 
-    def test_disclosure_hidden_in_reviewer_comment(self):
-        paragraph = OPENING.replace(DISCLOSURE, f"<!-- {DISCLOSURE} -->")
-        with self.assertRaisesRegex(ValueError, "missing disclosure"):
-            release_check.check_disclosures("# Notes\n\n" + paragraph)
+    def test_content_after_boundary_may_change(self):
+        opening = self.readme.split(b"\n\n", 2)[:2]
+        release_check.check_opening(b"\n\n".join(opening) + b"\n\nLater section.\n")
 
-    def test_other_nonprose_disclosures(self):
-        for fragment in (
-            f"<span hidden><strong>{DISCLOSURE}</strong></span>",
-            f'<span style="visibility : hidden">{DISCLOSURE}</span>',
-            f'<span aria-hidden="true">{DISCLOSURE}</span>',
-            f"<details><p>{DISCLOSURE}</p></details>",
-            f'![{DISCLOSURE}](example.png)',
-            f'[link](README.md "{DISCLOSURE}")',
-            f"\x60{DISCLOSURE}\x60",
-            f"~~{DISCLOSURE}~~",
+    def test_disclosure_markup_changes_the_bytes(self):
+        for markup in (
+            b"",
+            b"<!-- " + DISCLOSURE + b" -->",
+            b"~~" + DISCLOSURE + b"~~",
+            b"<del>" + DISCLOSURE + b"</del>",
         ):
-            with self.subTest(fragment=fragment), self.assertRaisesRegex(ValueError, "missing disclosure"):
-                release_check.check_disclosures("# Notes\n\n" + OPENING.replace(DISCLOSURE, fragment))
+            with self.subTest(markup=markup), self.assertRaisesRegex(ValueError, "opening differs"):
+                release_check.check_opening(self.readme.replace(DISCLOSURE, markup, 1))
 
-    def test_later_paragraph_does_not_supply_disclosure(self):
-        first = OPENING.replace(DISCLOSURE, "")
-        with self.assertRaisesRegex(ValueError, "missing disclosure"):
-            release_check.check_disclosures(f"# Notes\n\n{first}\n\n{DISCLOSURE}")
+    def test_preceding_content_changes_the_bytes(self):
+        with self.assertRaisesRegex(ValueError, "opening differs"):
+            release_check.check_opening(b"<!-- before the title -->\n" + self.readme)
 
-    def test_link_reference_is_not_an_opening_paragraph(self):
-        release_check.check_disclosures(f"# Notes\n\n[map]: proof-map.md\n\n{OPENING}")
+    def test_indented_paragraph_changes_the_bytes(self):
+        title, rest = self.readme.split(b"\n\n", 1)
+        with self.assertRaisesRegex(ValueError, "opening differs"):
+            release_check.check_opening(title + b"\n\n    " + rest)
+
+    def test_setext_heading_changes_the_boundary(self):
+        title, paragraph, rest = self.readme.split(b"\n\n", 2)
+        with self.assertRaisesRegex(ValueError, "opening differs"):
+            release_check.check_opening(title + b"\n\n" + paragraph + b"\n---\n\n" + rest)
+
+    def test_crlf_changes_the_bytes(self):
+        with self.assertRaisesRegex(ValueError, "opening differs"):
+            release_check.check_opening(self.readme.replace(b"\n", b"\r\n"))
 
 
-class LinkTests(unittest.TestCase):
-    def check(self, markup):
-        with tempfile.TemporaryDirectory() as directory:
-            root = Path(directory)
-            docs = {
-                "README.md": markup,
-                "proof-map.md": "# Map\n\n## Details\n",
-                "note (example).md": "# Example\n",
-            }
-            for name, content in docs.items():
-                (root / name).write_text(content, encoding="utf-8")
-            with patch.object(release_check, "ROOT", root):
-                return release_check.check_links(set(docs))
+class ManifestTests(unittest.TestCase):
+    def setUp(self):
+        fixture = tempfile.TemporaryDirectory()
+        self.addCleanup(fixture.cleanup)
+        self.root = Path(fixture.name)
+        self.readme = self.root / "README.md"
+        self.target = self.root / "guide.md"
+        self.readme.write_text("[Read](guide.md) and [Replay](#replay).\n", encoding="utf-8")
+        self.target.write_text("Guide content.\n", encoding="utf-8")
+        self.tracked = {"README.md", "guide.md"}
+        root_patch = patch.object(release_check, "ROOT", self.root)
+        manifest_patch = patch.object(release_check, "EXPECTED_MENTIONS", {"README.md": ("guide.md", "#replay")})
+        root_patch.start()
+        self.addCleanup(root_patch.stop)
+        manifest_patch.start()
+        self.addCleanup(manifest_patch.stop)
 
-    def test_reviewer_spaced_html_missing_target(self):
-        with self.assertRaisesRegex(ValueError, "missing relative target"):
-            self.check('<a href = "missing-review-control-5c395a.md">Review control</a>')
+    def test_listed_targets_exist_and_are_mentioned(self):
+        self.assertEqual(release_check.check_expected_mentions(self.tracked), 2)
 
-    def test_reviewer_spaced_html_existing_target(self):
-        self.assertEqual(self.check('<a href = "proof-map.md">Review control</a>'), 1)
+    def test_missing_file_is_rejected_even_if_listed_as_tracked(self):
+        self.target.unlink()
+        with self.assertRaisesRegex(ValueError, "listed target is missing"):
+            release_check.check_expected_mentions(self.tracked)
 
-    def test_html_link_case_whitespace_and_fragment(self):
-        self.assertEqual(self.check("<A HREF\n =\tproof-map.md#details>Good</A>"), 1)
-        with self.assertRaisesRegex(ValueError, "missing heading"):
-            self.check("<A HREF\n =\tproof-map.md#missing>Bad</A>")
+    def test_missing_mention_is_rejected_even_if_target_exists(self):
+        self.readme.write_text("[Replay](#replay)\n", encoding="utf-8")
+        with self.assertRaisesRegex(ValueError, "no longer mentioned"):
+            release_check.check_expected_mentions(self.tracked)
 
-    def test_links_that_are_only_examples(self):
-        content = (
-            "<!-- <a href=missing-comment.md>hidden</a> -->\n"
-            "\x60<a href=missing-inline.md>inline</a>\x60\n"
-            "\x60[example](missing-inline-md.md)\x60\n"
-            "~~~html\n<a href = 'missing-fenced.md'>example</a>\n~~~~\n"
-            "[Map](proof-map.md#details)"
-        )
-        self.assertEqual(self.check(content), 1)
-
-    def test_markdown_bracketed_destination_and_reference(self):
-        self.assertEqual(self.check("[Example](<note (example).md>)\n\n[map]: proof-map.md#details"), 2)
-        with self.assertRaisesRegex(ValueError, "missing relative target"):
-            self.check("[Example](missing(example).md)")
+    def test_unlisted_examples_are_outside_manifest(self):
+        for example in (
+            '    <a href="missing-indented-example.md">sample</a>\n',
+            '<a name="replay"></a>\n',
+        ):
+            with self.subTest(example=example):
+                self.readme.write_text("guide.md and #replay\n" + example, encoding="utf-8")
+                self.assertEqual(release_check.check_expected_mentions(self.tracked), 2)
 
 
 if __name__ == "__main__":
