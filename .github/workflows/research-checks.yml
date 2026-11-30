@@ -26,4 +26,5 @@ jobs:
             tar --zstd -xf "$lean_dir/lean.tar.zst" -C "$lean_dir"
             export PATH="$lean_dir/lean-4.8.0-linux/bin:$PATH"
           fi
+          python -B checks/test_release_check.py
           python -B checks/release_check.py

@@ -2,6 +2,8 @@
 
 import posixpath
 import re
+from html import unescape
+from html.parser import HTMLParser
 from pathlib import Path
 from subprocess import run
 from urllib.parse import unquote, urlsplit
@@ -13,10 +15,27 @@ DISCLOSURES = (
     "We claim no solution of our own.",
     "No human mathematician has reviewed these notes.",
 )
-FENCED = re.compile(r"(?ms)^ {0,3}(```+|~~~+)[^\n]*\n.*?^ {0,3}\1[ \t]*$")
-INLINE = re.compile(r"\]\(\s*(?:<([^>\n]+)>|([^\s()]+))")
-REFERENCE = re.compile(r"(?m)^ {0,3}\[[^\]\n]+\]:\s*(?:<([^>\n]+)>|([^\s]+))")
+FENCED = re.compile(
+    r"(?ms)^ {0,3}(?P<fence>(?P<mark>\x60|~)(?P=mark){2,})[^\n]*\n"
+    r".*?(?:^ {0,3}(?P=fence)(?P=mark)*[ \t]*(?=\n|\Z)|\Z)"
+)
+COMMENT = re.compile(r"<!--.*?(?:-->|\Z)", re.S)
+CODE_SPAN = re.compile(r"(?s)(?<!\x60)(\x60+)(?!\x60).*?(?<!\x60)\1(?!\x60)")
+STRIKE = re.compile(r"(?s)(?<!~)(~~?)(?!~).*?(?<!~)\1(?!~)")
+INLINE = re.compile(
+    r"(?P<image>!?)\[(?P<label>[^\]\n]*)\]\(\s*"
+    r"(?P<target><[^>\n]+>|(?:\\.|[^\s()<>\\]|\((?:\\.|[^()\n\\])*\))+)"
+    r"""(?:[ \t]+(?:"[^"\n]*"|'[^'\n]*'|\([^)\n]*\)))?\s*\)"""
+)
+REFERENCE = re.compile(r"(?m)^ {0,3}\[(?!\^)[^\]\n]+\]:[ \t]*(?:<([^>\n]+)>|([^\s]+))")
+REFERENCE_LINE = re.compile(r"(?m)^ {0,3}\[(?!\^)[^\]\n]+\]:.*$")
+REFERENCE_IMAGE = re.compile(r"!\[[^\]\n]*\](?:\[[^\]\n]*\])?")
 HEADING = re.compile(r"(?m)^ {0,3}#{1,6} +(.+?) *#* *$")
+NON_PARAGRAPH = re.compile(r"(?m)^(?: {4}|\t| {0,3}(?:[>|]|(?:[-*+]|\d+[.)])[ \t]))")
+HIDDEN_ELEMENTS = {"blockquote", "code", "details", "pre", "script", "style", "svg", "template", "textarea"}
+BLOCK_ELEMENTS = {"article", "div", "li", "main", "ol", "p", "section", "table", "td", "th", "ul"}
+VOID_ELEMENTS = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "param", "source", "track", "wbr"}
+HTML_HEADINGS = {"h1", "h2", "h3", "h4", "h5", "h6"}
 SCRIPT_SUFFIXES = {".lean", ".py", ".sh", ".ps1", ".bat", ".cmd", ".js", ".mjs"}
 
 
@@ -27,11 +46,73 @@ def command(*args):
     return result.stdout
 
 
+def markdown_content(source):
+    """Discard comments and Markdown examples before checking prose or links."""
+    return CODE_SPAN.sub(" ", COMMENT.sub("", FENCED.sub("\n\n", source)))
+
+
+def hidden_element(tag, attrs):
+    if tag in HIDDEN_ELEMENTS or "hidden" in attrs or (attrs.get("aria-hidden") or "").strip().lower() == "true":
+        return True
+    for declaration in (attrs.get("style") or "").lower().split(";"):
+        property_name, _, value = declaration.partition(":")
+        value = value.partition("!")[0].strip()
+        if (property_name.strip(), value) in {
+            ("display", "none"), ("visibility", "hidden"), ("visibility", "collapse"),
+            ("content-visibility", "hidden"), ("color", "transparent"), ("opacity", "0"),
+        }:
+            return True
+    return False
+
+
+class Markup(HTMLParser):
+    """Collect HTML link destinations and text eligible for paragraph disclosures."""
+
+    def __init__(self, source):
+        super().__init__()
+        self.text = []
+        self.links = []
+        self.hidden = []
+        self.feed(source)
+        self.close()
+
+    def handle_starttag(self, tag, attrs):
+        self.links.extend(value for name, value in attrs if name == "href" and value is not None)
+        if self.hidden or hidden_element(tag, dict(attrs)):
+            if tag not in VOID_ELEMENTS:
+                self.hidden.append(tag)
+            return
+        if tag in HTML_HEADINGS:
+            self.text.append("\n\n# ")
+        elif tag in BLOCK_ELEMENTS:
+            self.text.append("\n\n")
+        elif tag == "br":
+            self.text.append(" ")
+
+    def handle_endtag(self, tag):
+        if self.hidden:
+            while tag in self.hidden:
+                if self.hidden.pop() == tag:
+                    break
+        elif tag in HTML_HEADINGS or tag in BLOCK_ELEMENTS:
+            self.text.append("\n\n")
+
+    def handle_data(self, data):
+        if not self.hidden:
+            self.text.append(data)
+
+
 def check_disclosures(readme):
-    paragraphs = re.split(r"\n\s*\n", readme.strip())
-    first = next((text for text in paragraphs if not text.lstrip().startswith("#")), "")
+    content = markdown_content(readme)
+    content = REFERENCE_LINE.sub("", content)
+    content = INLINE.sub(lambda match: " " if match["image"] else match["label"], content)
+    content = STRIKE.sub(" ", REFERENCE_IMAGE.sub(" ", content))
+    text = "".join(Markup(content).text)
+    paragraphs = re.split(r"\n[ \t]*\n", text.strip("\n"))
+    first = next((part for part in paragraphs if part.strip() and not part.lstrip().startswith("#")), "")
+    visible = " ".join(first.split()) if not NON_PARAGRAPH.search(first) else ""
     for disclosure in DISCLOSURES:
-        if disclosure not in first.replace("\n", " "):
+        if disclosure not in visible:
             raise ValueError(f"README opening paragraph is missing disclosure: {disclosure}")
 
 
@@ -49,15 +130,19 @@ def heading_ids(text):
 
 def check_links(tracked):
     documents = {
-        name: FENCED.sub("", (ROOT / name).read_text(encoding="utf-8"))
+        name: markdown_content((ROOT / name).read_text(encoding="utf-8"))
         for name in sorted(tracked)
         if name.endswith(".md")
     }
     checked = 0
     for name, text in documents.items():
-        for enclosed, bare in INLINE.findall(text) + REFERENCE.findall(text):
-            raw = enclosed or bare
-            url = urlsplit(raw)
+        destinations = [
+            unescape(match["target"].removeprefix("<").removesuffix(">")) for match in INLINE.finditer(text)
+        ]
+        destinations.extend(unescape(enclosed or bare) for enclosed, bare in REFERENCE.findall(text))
+        destinations.extend(Markup(text).links)
+        for raw in destinations:
+            url = urlsplit(raw.strip())
             if url.scheme or url.netloc or url.path.startswith("/"):
                 continue
             target = name if not url.path else posixpath.normpath(
@@ -74,7 +159,7 @@ def check_links(tracked):
 
 
 def check_scripts(tracked):
-    expected = {"checks/release_check.py", "lean/retract.lean"}
+    expected = {"checks/release_check.py", "checks/test_release_check.py", "lean/retract.lean"}
     scripts = {name for name in tracked if Path(name).suffix in SCRIPT_SUFFIXES}
     if scripts != expected:
         raise ValueError(f"Update the replay manifest for this script inventory: {sorted(scripts)}")
@@ -100,7 +185,7 @@ def main():
         reports = check_scripts(tracked)
     except (OSError, ValueError) as error:
         raise SystemExit(str(error)) from error
-    print(f"Checked 3 README disclosures, {link_count} relative links, and 2 scripts.")
+    print(f"Checked 3 README disclosures, {link_count} relative links, and 3 scripts.")
     print(f"Lean matched {reports} axiom reports with no dependencies.")
 
 
