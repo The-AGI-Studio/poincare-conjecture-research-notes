@@ -98,3 +98,5 @@ The [explanation map](explanation-map.md) shows which chapters cover each step a
   Seven readings and exercises lead from the statement to the three-sphere and identify the steps that still require the papers.
 - **Cycle 46.** [Reconstructing a three-manifold after two surgeries](notes/reconstructing-two-surgeries.md) \
   The later discard restores two factors, and undoing the earlier cap restores a third.
+- **Cycle 47.** [Curve shrinking and the finite-extinction argument](notes/curve-shrinking-and-finite-extinction.md) \
+  The corrected family estimate uses both initial length and initial total curvature, and a scalar example detects the omitted term.
