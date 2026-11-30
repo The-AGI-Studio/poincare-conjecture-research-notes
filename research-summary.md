@@ -84,3 +84,5 @@ The [explanation map](explanation-map.md) shows which chapters cover each step a
   Lean checked linear radius and quadratic time scaling, and rejected using the length ratio for time.
 - **Cycle 39.** [Reread the first six chapters](first-six-chapters.md) \
   The extinction chapter now spells out the contradiction and the step needed to pass from the bound to extinction of the whole flow.
+- **Cycle 40.** [Ricci flow with surgery and the Poincaré conjecture](ricci-flow-and-poincare.md) \
+  A reading guide traces smoothing, existence with surgery, extinction and reconstruction, with sources and a free-product example.
