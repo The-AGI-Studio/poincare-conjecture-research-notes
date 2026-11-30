@@ -56,3 +56,5 @@ The Poincaré conjecture asks whether every closed, simply connected three-dimen
   Lean checked two integer steps and the exact rational example, and rejected the largest-factor shortcut.
 - **Cycle 26.** [Add the effects of small restarts](cumulative-restart-effects.md) \
   The gap stayed at least one half in a family with more and smaller restarts. The sum of individual effects gave an upper bound.
+- **Cycle 27.** [Cumulative restart effects in Lean](cumulative-restart-effects-lean.md) \
+  Lean checked the finite sum bound, the integer comparison behind the one-half floor and the four exact gaps.
