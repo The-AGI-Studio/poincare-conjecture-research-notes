@@ -86,6 +86,12 @@ The numerator is zero at the ratio $`a^2/(4b^2)`$. For rational inputs the file 
    lean lean/normalized-restarts.lean
    ```
 
+   Replay the accumulated restart bound and the largest-factor control with this command.
+
+   ```sh
+   lean lean/restart-product-gap.lean
+   ```
+
    The three original commands for the round sphere, retractions and width exited zero in both the authoring and independent replays. The files add no axioms. The retraction declarations list none, the seven round-sphere declarations list `propext`, and the eight width declarations list `propext`. The width declaration `bound_across_two_restarts` also lists `Classical.choice` and `Quot.sound`. [Width source](lean/width.lean) · [Width computation](width-lean.md) · [Round-sphere source](lean/round-sphere.lean) · [Retraction source](lean/retract.lean)
 
 The authoring run for the finite-sequence file exited zero. The two Cycle 11 bounds list only `propext`, and its other three declarations list no axiom dependencies. The Cycle 13 local-bounds induction, two-restart special case and worked input also list only `propext`. Its false-variant declaration lists no axiom dependencies. [Finite-sequence computation](finite-restarts-lean.md) · [Two-restart computation](two-restart-lean.md) · [Finite-sequence source](lean/finite-restarts.lean)
@@ -99,3 +105,5 @@ Cycle 19 checks the endpoint formula, the change under a swap, the two exact his
 Cycle 21 checks the finite weighted endpoint, its upper-bound variant, the exact example and the rejected unweighted formula. All six declarations list only `propext`. [The weighted endpoint in Lean](weighted-restarts-lean.md) · [Weighted-restarts source](lean/weighted-restarts.lean)
 
 Cycle 23 checks the normalized-width identity and inequality in cross-multiplied form, the positive-product condition, the exact rational history and the zero-product control. All eight declarations list only `propext`. [Normalized widths in Lean](normalized-restarts-lean.md) · [Normalized-restarts source](lean/normalized-restarts.lean)
+
+Cycle 25 checks the cross-multiplied comparison, the finite weighted sum, the six-step example and the rejected largest-factor bound. All six declarations report exactly `[propext]`. The file introduces no axioms. [Accumulated restart bound in Lean](restart-product-gap-lean.md) · [Restart-product source](lean/restart-product-gap.lean)
