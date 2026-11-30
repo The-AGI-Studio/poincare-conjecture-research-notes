@@ -31,4 +31,5 @@ The Poincaré conjecture is settled. Grigori Perelman solved it in three preprin
 - [Area distortion in Lean](area-distortion-lean.md) checks the squared bound and exact examples.
 - [Keep width decreases and restarts in order](ordered-restarts.md) compares two histories with the same decreases and multipliers.
 - [Width updates in Lean](ordered-restarts-lean.md) checks how one swap changes the endpoint.
+- [Weight the decreases by the restarts that follow](weighted-restarts.md) gives the endpoint rule for a finite list.
 - [Licence](LICENSE.md) covers the original notes and code.
