@@ -106,3 +106,5 @@ The [explanation map](explanation-map.md) shows which chapters cover each step a
   Ten connected readings lead through the proof, with a bridge from scale-invariant volume to ancient comparison and neck selection.
 - **Cycle 50.** [The first possible loss of geometric control after surgery](notes/first-loss-of-control-after-surgery.md) \
   A cut that interrupts the rescaled neighborhood calls for the cap comparison. A neighborhood that stays smooth can be extended backward.
+- **Cycle 51.** [From individual curve estimates to a continuous loop family](notes/from-curves-to-a-loop-family.md) \
+  One evolving family, a finite sample and two annulus comparisons turn individual estimates into an estimate at every parameter.
