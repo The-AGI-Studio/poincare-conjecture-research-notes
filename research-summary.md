@@ -74,3 +74,5 @@ The [explanation map](explanation-map.md) shows which chapters cover each step a
   The exact shrinking cylinder matches the local neck model. A round equatorial band has the same scalar curvature and fails the sectional-curvature comparison.
 - **Cycle 34.** [How the flow restarts](restart-after-a-cut.md) \
   The chapter traces the cutoff, cap and continuation estimates. Halving the cutoff scale leaves one eighth of the removed cylinder volume in the model.
+- **Cycle 35.** [What survives a cut and forces extinction](carrying-width-through-surgery.md) \
+  The chapter follows a loop family and its width across a cut. The exact model reaches zero at 126225/4096, and a planted upward jump leaves positive width.
