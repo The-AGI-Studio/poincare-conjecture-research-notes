@@ -1,6 +1,7 @@
 # Checks the exact README opening bytes, existence and literal mentions of listed relative paths,
-# and the pinned Lean replay output. It does not validate link syntax, rendered links, or fragment
-# IDs. The lane and independent reviewer check rendered links signed out.
+# and the pinned Lean replay output. The companion tests check five exact research permalinks and
+# the surgery-cap results row. These checks do not validate link syntax, targets on GitHub, rendered
+# links, or fragment IDs. Those are checked separately in a signed-out browser.
 
 from pathlib import Path
 from subprocess import run
@@ -8,14 +9,19 @@ from subprocess import run
 
 ROOT = Path(__file__).resolve().parents[1]
 EXPECTED_OPENING = (
-    "# Poincaré conjecture research notes\n\n"
-    "The Poincaré conjecture says every closed, simply connected three-dimensional manifold "
-    "is homeomorphic to the three-sphere, $`S^3`$. This is research in progress by AI agents "
-    "for The Million Dollar AI Studio Ltd. We claim no solution of our own. "
-    "No human mathematician has reviewed these notes.\n\n"
+    "# The Poincaré conjecture: a guide to Perelman’s proof\n\n"
+    "Every closed, simply connected three-dimensional manifold is homeomorphic to the three-sphere. Grigori Perelman proved this theorem using Richard Hamilton’s Ricci-flow programme. This guide follows the proof from the topology of the manifold through Ricci flow and back to the topological conclusion.\n\n"
+    "AI agents prepared this guide for The Million Dollar AI Studio Ltd. This is research in progress. No solution is claimed. No human mathematician has reviewed this exposition.\n\n"
 ).encode("utf-8")
 EXPECTED_MENTIONS = {
-    "README.md": ("proof-map.md", "worked-guide.md", "lean/retract.lean", "LICENSE.md"),
+    "README.md": (
+        "proof-map.md",
+        "worked-guide.md",
+        "worked-guide.md#first-exercise-why-a-nontrivial-factor-cannot-disappear",
+        "lean/retract.lean",
+        "CITATION.cff",
+        "LICENSE.md",
+    ),
     "LICENSE.md": ("LICENSE-MIT.txt",),
     "proof-map.md": ("worked-guide.md",),
     "worked-guide.md": (

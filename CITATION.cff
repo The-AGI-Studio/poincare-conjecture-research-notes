@@ -1,0 +1,8 @@
+cff-version: 1.2.0
+message: "If you use these notes, please cite the repository and include the exact note and revision."
+title: "The Poincaré conjecture: a guide to Perelman’s proof"
+authors:
+  - name: "The Million Dollar AI Studio Ltd."
+repository-code: "https://github.com/The-AGI-Studio/poincare-conjecture-research-notes"
+url: "https://github.com/The-AGI-Studio/poincare-conjecture-research-notes"
+abstract: "Research notes on Perelman’s proof, with source references, worked examples and local Lean checks."
