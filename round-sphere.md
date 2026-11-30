@@ -25,3 +25,5 @@ For $`r_0=1`$, at time $`1/8`$ the scale is $`1/2`$, the sectional curvature is 
 ## Where the general proof needs surgery
 
 In the round example the same scale shrinks everywhere and there is no surviving region to continue. General initial metrics can concentrate curvature in a neck while other parts persist. Angenent and Knopf constructed such neckpinches on topological spheres. Perelman’s construction identifies suitable nearly cylindrical necks at a controlled scale, cuts across their two-sphere cross-sections, caps the retained boundaries with controlled metrics, and restarts the flow on the retained pieces. The choice of cut and metric estimates are part of the argument. Recording the cuts is what later lets reconstruction identify the original topology. [Angenent and Knopf, Theorem 1.1](https://people.math.wisc.edu/~angenent/preprints/MRLrevision2.pdf) · [Perelman’s surgery preprint](https://arxiv.org/abs/math/0303109) · [Morgan and Tian, Part III](https://www.claymath.org/resource/ricci-flow-and-the-poincare-conjecture/)
+
+[Continue to Chapter 4 for the worked cut-and-cap example.](neck-surgery.md)
