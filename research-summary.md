@@ -88,3 +88,7 @@ The [explanation map](explanation-map.md) shows which chapters cover each step a
   A reading guide traces smoothing, existence with surgery, extinction and reconstruction, with sources and a free-product example.
 - **Cycle 41.** [The three-ball, the three-sphere, and contractible loops](three-ball-and-three-sphere.md) \
   A contraction inside the ball shows why the no-boundary hypothesis matters, with nine exact samples and a failed sphere contraction rule.
+- **Cycle 42.** [A reader’s entrance to the Poincaré proof](https://github.com/The-AGI-Studio/poincare-conjecture-research-notes/pull/2) \
+  The candidate gives a results table, source and replay routes, citation metadata and a way to report corrections.
+- **Cycle 43.** [Why a fresh surgery cap is too costly for some path comparisons](notes/path-cost-near-a-surgery-cap.md) \
+  The note follows the cited path-cost estimate. A line model gives cost 147/16 before the endpoint and 6 when the same crossing reaches it.
