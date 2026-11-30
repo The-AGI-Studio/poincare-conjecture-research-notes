@@ -104,6 +104,12 @@ The numerator is zero at the ratio $`a^2/(4b^2)`$. For rational inputs the file 
    lean lean/restart-effect-bounds.lean
    ```
 
+   Replay the pairwise bound, its two exact identities and the three-effect control with this command.
+
+   ```sh
+   lean lean/pairwise-restart-effects.lean
+   ```
+
    The three original commands for the round sphere, retractions and width exited zero in both the authoring and independent replays. The files add no axioms. The retraction declarations list none, the seven round-sphere declarations list `propext`, and the eight width declarations list `propext`. The width declaration `bound_across_two_restarts` also lists `Classical.choice` and `Quot.sound`. [Width source](lean/width.lean) · [Width computation](width-lean.md) · [Round-sphere source](lean/round-sphere.lean) · [Retraction source](lean/retract.lean)
 
 The authoring run for the finite-sequence file exited zero. The two Cycle 11 bounds list only `propext`, and its other three declarations list no axiom dependencies. The Cycle 13 local-bounds induction, two-restart special case and worked input also list only `propext`. Its false-variant declaration lists no axiom dependencies. [Finite-sequence computation](finite-restarts-lean.md) · [Two-restart computation](two-restart-lean.md) · [Finite-sequence source](lean/finite-restarts.lean)
@@ -123,3 +129,5 @@ Cycle 25 checks the cross-multiplied comparison, the finite weighted sum, the si
 Cycle 27 checks the scaled step and finite sum, the product growth for the worked family and the four exact gaps. All seven declarations report exactly `[propext]`. [Cumulative restart effects in Lean](cumulative-restart-effects-lean.md) · [Cumulative-effects source](lean/cumulative-restart-effects.lean)
 
 Cycle 29 checks the scaled product comparison, the cross-multiplied lower bound, and both bounds on the four exact cases. Lean reports no axiom dependencies for `scaled_excess_bound`, exactly `[propext, Quot.sound, Classical.choice]` for `scaled_product_lower`, and exactly `[propext]` for each of the other four declarations. The file introduces no axioms. [Both bounds in Lean](restart-effect-bounds-lean.md) · [Restart-effect source](lean/restart-effect-bounds.lean)
+
+Cycle 32 checks the finite pairwise bound, the two- and three-effect identities and the exact examples. Lean lists exactly `[propext, Classical.choice, Quot.sound]` for `scaled_excess_increment`, `two_effects`, and `three_effects`. It lists exactly `[propext]` for `finite_pairwise_bound`, `worked_examples`, and `pairwise_equality_rejected`. The file introduces no axioms. [Pairwise effects in Lean](pairwise-restart-effects-lean.md) · [Pairwise-effects source](lean/pairwise-restart-effects.lean)

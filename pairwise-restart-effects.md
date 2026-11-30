@@ -39,7 +39,7 @@ Use individual effects $`1/4`$, $`1/5`$, and then $`1/6`$. These correspond to m
 
 **Failed attempt.** Treating the pairwise bound as an equality for three restarts would give $`1/8`$ in place of $`7/60`$. The excess is smaller by the triple product $`1/120`$.
 
-The supplied example would run with `python checks/pairwise-restart-effects.py` from the repository root. With `--negative-control`, it is intended to report that the proposed equality fails and exit 1. The entries above were calculated by hand in this cycle. The Python replay and the Lean check are pending. [Runnable example](checks/pairwise-restart-effects.py)
+The supplied example would run with `python checks/pairwise-restart-effects.py` from the repository root. With `--negative-control`, it is intended to report that the proposed equality fails and exit 1. The entries above were calculated by hand in this cycle. [Cycle 32](pairwise-restart-effects-lean.md) records the later Python replay, negative control and Lean check. [Runnable example](checks/pairwise-restart-effects.py)
 
 ## Where the geometry enters
 

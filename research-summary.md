@@ -68,3 +68,5 @@ The [explanation map](explanation-map.md) shows which chapters cover each step a
   The map follows ten steps from the statement to the sphere and identifies three gaps for readers.
 - **Cycle 31.** [How much the sum overcounts the restart effect](pairwise-restart-effects.md) \
   The pairwise bound is exact for two effects. The three-effect example needs a triple-product correction of 1/120.
+- **Cycle 32.** [The pairwise bound in Lean](pairwise-restart-effects-lean.md) \
+  Python replayed both examples and Lean checked the finite-list bound, the two exact identities and the rejected shortcut.
