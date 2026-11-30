@@ -86,3 +86,5 @@ The [explanation map](explanation-map.md) shows which chapters cover each step a
   The extinction chapter now spells out the contradiction and the step needed to pass from the bound to extinction of the whole flow.
 - **Cycle 40.** [Ricci flow with surgery and the Poincaré conjecture](ricci-flow-and-poincare.md) \
   A reading guide traces smoothing, existence with surgery, extinction and reconstruction, with sources and a free-product example.
+- **Cycle 41.** [The three-ball, the three-sphere, and contractible loops](three-ball-and-three-sphere.md) \
+  A contraction inside the ball shows why the no-boundary hypothesis matters, with nine exact samples and a failed sphere contraction rule.

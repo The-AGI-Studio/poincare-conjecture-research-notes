@@ -6,7 +6,7 @@ For the sequence of model calculations and Lean checks, see the [research summar
 
 | Chapter | Worked example | Reading |
 | --- | --- | --- |
-| 1. What a loop can tell you | Compare a contractible latitude on a two-sphere with a loop winding once around a torus. Explain how the three-sphere differs from a solid three-ball. | [Milnor, §1](https://www.claymath.org/wp-content/uploads/2022/06/poincare.pdf) |
+| 1. What a loop can tell you | Compare a contractible latitude on a two-sphere with a loop winding once around a torus. Explain how the three-sphere differs from a solid three-ball. | [Read Chapter 1](three-ball-and-three-sphere.md) · [Milnor, §1](https://www.claymath.org/wp-content/uploads/2022/06/poincare.pdf) |
 | 2. How a metric moves | Derive the round three-sphere scaling $`g(t) = (1-4t)g(0)`$ from the Ricci flow equation for unit initial radius. Calculate the exact extinction time $`t = 1/4`$. | [Read Chapter 2](round-sphere.md) · [Hamilton](https://doi.org/10.4310/jdg/1214436922) · [Liao](https://mathdb.com/abs/2611.00062) |
 | 3. What a singularity looks like up close | Rescale a product cylinder $`S^2 \times \mathbb{R}`$ and track its sectional curvatures. Use it to motivate the neck model. | [Kleiner and Lott](https://arxiv.org/abs/math/0605667) |
 | 4. What surgery changes | Compare a separating cut in a connected sum with a nonseparating sphere cut in $`S^2 \times S^1`$. Record what capping does in each case. | [Read Chapter 4](neck-surgery.md) · [Perelman’s surgery preprint](https://arxiv.org/abs/math/0303109) · [Liao](https://mathdb.com/abs/2611.00062) |
