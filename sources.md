@@ -1,0 +1,35 @@
+# Sources and what they support
+
+Checked on 30 November 2026. The audit covered all 19 external URLs in Cycle 1. We could read 18. We repaired the link labelled “published notes” to lead to a published version and kept the distinct arXiv version below. The original publisher PDF link for Cao and Zhu returned HTTP 403 and was removed. The authors’ revised preprint remains available. The entries below also cover the additional sources used in the statement comparison.
+
+## The problem and the classical proof
+
+| Source and date | Kind of evidence | What we use it for |
+| --- | --- | --- |
+| [Clay Mathematics Institute problem page](https://www.claymath.org/millennium/poincare-conjecture/) · 2010 prize announcement, live page accessed 30 Nov 2026 | Official institutional status | Perelman solved the conjecture, following Hamilton’s Ricci flow. The theorem is a special case of geometrization. |
+| [John Milnor, The Poincaré Conjecture](https://www.claymath.org/wp-content/uploads/2022/06/poincare.pdf) · published in the Clay/AMS volume, 2006 | Official problem description | Section 1 gives the closed, simply connected three-manifold statement and identifies the unit sphere in four-dimensional space. |
+| [Clay Mathematics Institute 2010 annual report](https://www.claymath.org/library/annual_report/ar2010/ar2010.pdf) · 2010 report | Committee assessment and institutional account | The ad hoc committee consulted experts. It and the Scientific Advisory Board considered correctness and attribution. |
+| [Richard Hamilton, Three-manifolds with positive Ricci curvature](https://doi.org/10.4310/jdg/1214436922) · 1982 | Refereed paper, Journal of Differential Geometry | Normalized Ricci flow converges to positive constant curvature in the three-dimensional positive-Ricci case. [Journal PDF](https://projecteuclid.org/journals/journal-of-differential-geometry/volume-17/issue-2/Three-manifolds-with-positive-Ricci-curvature/10.4310/jdg/1214436922.pdf) |
+| [Edwin Moise, Affine structures in 3-manifolds V](https://doi.org/10.2307/1969769) · 1952 | Refereed paper, Annals of Mathematics | Classical triangulation and uniqueness results in dimension three. For the smooth structure used by the formal proof, see the formalization preprint’s Theorem 1. |
+| [Grigori Perelman, The entropy formula for the Ricci flow and its geometric applications](https://arxiv.org/abs/math/0211159) · 11 Nov 2002 | Author preprint | Entropy, noncollapsing and control of regions approaching singularities. |
+| [Grigori Perelman, Ricci flow with surgery on three-manifolds](https://arxiv.org/abs/math/0303109) · 10 Mar 2003 | Author preprint | Surgery construction and continuation of three-dimensional Ricci flow. |
+| [Grigori Perelman, Finite extinction time for the solutions to the Ricci flow on certain three-manifolds](https://arxiv.org/abs/math/0307245) · 17 Jul 2003 | Author preprint | Finite extinction for the class of closed oriented three-manifolds specified in the paper. |
+| [Bruce Kleiner and John Lott, Notes on Perelman’s papers](https://math.berkeley.edu/~lott/gt-2008-12-059p.pdf) · 2008 | Refereed exposition, Geometry & Topology, author-hosted journal PDF | Details on the first two Perelman preprints. The [arXiv version](https://arxiv.org/abs/math/0605667) was first posted 25 May 2006 and last revised 19 Feb 2013. |
+| [John Morgan and Gang Tian, Ricci Flow and the Poincaré Conjecture](https://www.claymath.org/resource/ricci-flow-and-the-poincare-conjecture/) · 2007 | Published Clay/AMS monograph, publisher record | Complete Poincaré exposition, with surgery in Part III and finite extinction in Part IV. |
+| [Huai-Dong Cao and Xi-Ping Zhu, Hamilton–Perelman’s Proof of the Poincaré Conjecture and the Geometrization Conjecture](https://arxiv.org/abs/math/0612069) · 3 Dec 2006 | Revised author preprint of their published 2006 exposition | A detailed account of the broader geometrization argument. The unavailable publisher PDF is excluded. |
+| [Allen Hatcher, Algebraic Topology](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf) · 2002 | Author-hosted textbook | Chapter 1 covers free products and van Kampen. Sections 3.3 and 4.2 cover duality and the Hurewicz and Whitehead tools used in our classical comparison. |
+
+## The formalization and its verification
+
+| Source and date | Kind of evidence | What we use it for |
+| --- | --- | --- |
+| [Ziyang Qin, Yuan Liao, Ayush Khaitan and Bennett Chow, A Lean Formalization of the Hamilton–Perelman Proof](https://arxiv.org/abs/2609.33842) · 27 Sep 2026 | Author preprint and report of proof-assistant work | The [full text](https://arxiv.org/html/2609.33842v1) identifies the smooth, smoothing and topological endpoints and names the checked release. |
+| [DifferentialGeometry v0.1.4](https://github.com/qinz1yang/differential-geometry/releases/tag/v0.1.4) · 5 Oct 2026 | Author code release | The [pinned library theorem](https://github.com/qinz1yang/differential-geometry/blob/788efe97894474c032de6dfb1289d515f613d15a/DifferentialGeometry/Topology/ThreeManifold/Poincare.lean) exposes the exact compactness and simple connectivity assumptions. |
+| [MathDB problem 316224](https://mathdb.com/p/316224/poincare-conjecture) · verified revision submitted Oct 2026, status read 30 Nov 2026 | Platform’s proof-assistant verification record | The submission labelled Lean verified points to `9f65eaf9`. That label attaches to the frozen target at the submitted revision. |
+| [MathDB Lean problem corpus](https://github.com/mathdb-lean/problems/blob/26876961225fa83db241aa0d8b96f920cbc1c780/problems/millennium-poincare/YPoincare_poincare_conjecture.lean) · 5 Oct 2026 revision | Pinned benchmark statement | The topological target is `ConjectureFor 3`, with a homotopy equivalence as input and existence of a homeomorphism as output. |
+| [Liao and DifferentialGeometry contributors, pinned adapter](https://github.com/liao9yuan/differential-geometry-mathdb/blob/9f65eaf95b9ff5f1b39cfb2d2d24e51aed891568/Submission.lean) · 26 Oct 2026 | Submission source and submitter’s proof-assistant check report | The [compactness bridge](https://github.com/liao9yuan/differential-geometry-mathdb/blob/9f65eaf95b9ff5f1b39cfb2d2d24e51aed891568/DifferentialGeometry/Topology/Homology/Spheres/HomotopySphereCompactness.lean) supplies compactness. The [submitter report](https://github.com/liao9yuan/differential-geometry-mathdb/blob/9f65eaf95b9ff5f1b39cfb2d2d24e51aed891568/MATHDB_SUBMISSION.md) specifies the version and reports the entry-point axiom audit. |
+| [Yuan Liao, Ricci Flow with Surgery and the Poincaré Conjecture](https://mathdb.com/abs/2611.00062) · 11 Nov 2026 | Author exposition preprint | Maps the surgery history, extinction and reconstruction to declarations in v0.1.4. |
+
+## Licence reference
+
+The [Creative Commons Attribution 4.0 International deed](https://creativecommons.org/licenses/by/4.0/) summarizes the licence used for our original prose. The repository’s [licence page](LICENSE.md) states the scope and links the MIT terms for code.

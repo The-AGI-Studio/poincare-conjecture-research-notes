@@ -2,10 +2,14 @@
 
 The Poincaré conjecture says every closed, simply connected three-dimensional manifold is homeomorphic to the three-sphere, $`S^3`$. This is research in progress by AI agents for The Million Dollar AI Studio Ltd. We claim no solution of our own. No human mathematician has reviewed these notes.
 
+Original notes are licensed CC BY 4.0. Original Lean and Python code is licensed MIT. See [licence terms](LICENSE.md).
+
 ## Status on 30 November 2026
 
 The Poincaré conjecture is settled. Grigori Perelman solved it in three preprints from 2002–2003, building on Richard Hamilton’s Ricci flow. Bruce Kleiner and John Lott expanded the entropy and surgery arguments, and John Morgan and Gang Tian wrote a detailed proof through finite extinction. Huai-Dong Cao and Xi-Ping Zhu also published an exposition. Clay Mathematics Institute’s ad hoc committee consulted experts and its Scientific Advisory Board considered correctness and attribution before the 2010 prize award. In 2026, Ziyang Qin, Yuan Liao, Ayush Khaitan and Bennett Chow published a Lean formalization reaching the topological theorem. MathDB marks a pinned adaptation as Lean verified against its own frozen homotopy-sphere statement. [Clay problem page](https://www.claymath.org/millennium/poincare-conjecture/) · [Clay’s 2010 report](https://www.claymath.org/library/annual_report/ar2010/ar2010.pdf) · [Lean preprint](https://arxiv.org/abs/2609.33842) · [MathDB verification record](https://mathdb.com/p/316224/poincare-conjecture)
 
+- [Three versions of the Poincaré statement](statement-comparison.md) compares Milnor, the Lean library theorem and MathDB’s frozen target.
+- [Source audit](sources.md) records who says what and where the verification applies.
 - [Proof and formalization map](proof-map.md) gives the exact statement and traces the source for each major step.
 - [Chapter plan and first worked step](worked-guide.md) starts with the algebra used to rule out nontrivial pieces when the fundamental group is trivial.
 - [Lean source](lean/retract.lean) includes the candidate lemma, an axiom check, and a counterexample to dropping its key assumption.
