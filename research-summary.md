@@ -80,3 +80,5 @@ The [explanation map](explanation-map.md) shows which chapters cover each step a
   Lean checked the cubic scaling and the exact two-interval width example. It rejected the linear volume comparison and the unchanged endpoint after an upward jump.
 - **Cycle 37.** [Why the next smooth interval can continue](cap-comparison-and-continuation.md) \
   The chapter follows the standard cap and noncollapsing estimates. In the model, halving the radius cuts the time window to one quarter.
+- **Cycle 38.** [Check the cap scales in Lean](cap-comparison-window-lean.md) \
+  Lean checked linear radius and quadratic time scaling, and rejected using the length ratio for time.
