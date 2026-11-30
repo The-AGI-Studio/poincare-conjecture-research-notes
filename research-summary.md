@@ -58,3 +58,5 @@ The Poincaré conjecture asks whether every closed, simply connected three-dimen
   The gap stayed at least one half in a family with more and smaller restarts. The sum of individual effects gave an upper bound.
 - **Cycle 27.** [Cumulative restart effects in Lean](cumulative-restart-effects-lean.md) \
   Lean checked the finite sum bound, the integer comparison behind the one-half floor and the four exact gaps.
+- **Cycle 28.** [Use the sum to bound the combined restart effect](restart-effect-bounds.md) \
+  The same sum gave a floor and a ceiling. In an exact model family both the sum and the effect tend to zero.
