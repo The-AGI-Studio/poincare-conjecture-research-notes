@@ -56,4 +56,12 @@ The numerator is zero at the ratio $`a^2/(4b^2)`$. For rational inputs the file 
    lean lean/width.lean
    ```
 
-   All three commands exited zero in both the authoring and independent replays. The files add no axioms. The retraction declarations list none, the seven round-sphere declarations list `propext`, and the eight width declarations list `propext`. The width declaration `bound_across_two_restarts` also lists `Classical.choice` and `Quot.sound`. [Width source](lean/width.lean) · [Width computation](width-lean.md) · [Round-sphere source](lean/round-sphere.lean) · [Retraction source](lean/retract.lean)
+   Replay the finite-sequence induction and counterexample with this command.
+
+   ```sh
+   lean lean/finite-restarts.lean
+   ```
+
+   The three earlier commands exited zero in both the authoring and independent replays. The files add no axioms. The retraction declarations list none, the seven round-sphere declarations list `propext`, and the eight width declarations list `propext`. The width declaration `bound_across_two_restarts` also lists `Classical.choice` and `Quot.sound`. [Width source](lean/width.lean) · [Width computation](width-lean.md) · [Round-sphere source](lean/round-sphere.lean) · [Retraction source](lean/retract.lean)
+
+The authoring run for the finite-sequence file also exited zero. The two bounds list only `propext`, and the other three declarations list no axioms. [Finite-sequence computation](finite-restarts-lean.md) · [Finite-sequence source](lean/finite-restarts.lean)
