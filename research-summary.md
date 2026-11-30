@@ -78,3 +78,5 @@ The [explanation map](explanation-map.md) shows which chapters cover each step a
   The chapter follows a loop family and its width across a cut. The exact model reaches zero at 126225/4096, and a planted upward jump leaves positive width.
 - **Cycle 36.** [Check the volume and width arithmetic in Lean](surgery-arithmetic-lean.md) \
   Lean checked the cubic scaling and the exact two-interval width example. It rejected the linear volume comparison and the unchanged endpoint after an upward jump.
+- **Cycle 37.** [Why the next smooth interval can continue](cap-comparison-and-continuation.md) \
+  The chapter follows the standard cap and noncollapsing estimates. In the model, halving the radius cuts the time window to one quarter.
