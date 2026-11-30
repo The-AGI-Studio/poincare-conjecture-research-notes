@@ -18,7 +18,7 @@ Multiply by the positive factor $`(t+C)^{-3/4}`$ to absorb the width term. The r
 (T+C)^{-3/4}W(T)\le C^{-3/4}W(0)-16\pi\bigl((T+C)^{1/4}-C^{1/4}\bigr).
 ```
 
-The term subtracted on the right grows without bound. A component carrying positive width cannot obey the comparison forever. [Colding and Minicozzi, equations (1.5)–(1.6)](https://msp.org/gt/2008/12-5/gt-v12-n5-p02-p.pdf)
+If the component and its sweepout class persist, the adjusted width stays nonnegative. The expression on the right eventually becomes negative. At that point a surviving component cannot satisfy the bound. The model’s zero gives a time bound under its assumptions. To conclude that the entire flow becomes empty, the geometric argument must account for the surviving components through surgery. [Colding and Minicozzi, Theorem 1.4 and Corollary 1.7, pp. 2541–2543](https://msp.org/gt/2008/12-5/gt-v12-n5-p02-p.pdf#page=5) · [Perelman, extinction preprint, §§1.1 and 1.3–1.4](https://arxiv.org/pdf/math/0307245#page=1)
 
 ## Run the model
 

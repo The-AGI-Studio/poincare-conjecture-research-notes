@@ -82,3 +82,5 @@ The [explanation map](explanation-map.md) shows which chapters cover each step a
   The chapter follows the standard cap and noncollapsing estimates. In the model, halving the radius cuts the time window to one quarter.
 - **Cycle 38.** [Check the cap scales in Lean](cap-comparison-window-lean.md) \
   Lean checked linear radius and quadratic time scaling, and rejected using the length ratio for time.
+- **Cycle 39.** [Reread the first six chapters](first-six-chapters.md) \
+  The extinction chapter now spells out the contradiction and the step needed to pass from the bound to extinction of the whole flow.
