@@ -62,8 +62,16 @@ The numerator is zero at the ratio $`a^2/(4b^2)`$. For rational inputs the file 
    lean lean/finite-restarts.lean
    ```
 
-   The three earlier commands exited zero in both the authoring and independent replays. The files add no axioms. The retraction declarations list none, the seven round-sphere declarations list `propext`, and the eight width declarations list `propext`. The width declaration `bound_across_two_restarts` also lists `Classical.choice` and `Quot.sound`. [Width source](lean/width.lean) · [Width computation](width-lean.md) · [Round-sphere source](lean/round-sphere.lean) · [Retraction source](lean/retract.lean)
+   Replay the rectangle area bound and its rational examples with this command.
+
+   ```sh
+   lean lean/area-distortion.lean
+   ```
+
+   The three original commands for the round sphere, retractions and width exited zero in both the authoring and independent replays. The files add no axioms. The retraction declarations list none, the seven round-sphere declarations list `propext`, and the eight width declarations list `propext`. The width declaration `bound_across_two_restarts` also lists `Classical.choice` and `Quot.sound`. [Width source](lean/width.lean) · [Width computation](width-lean.md) · [Round-sphere source](lean/round-sphere.lean) · [Retraction source](lean/retract.lean)
 
 The authoring run for the finite-sequence file exited zero. The two Cycle 11 bounds list only `propext`, and its other three declarations list no axiom dependencies. The Cycle 13 local-bounds induction, two-restart special case and worked input also list only `propext`. Its false-variant declaration lists no axiom dependencies. [Finite-sequence computation](finite-restarts-lean.md) · [Two-restart computation](two-restart-lean.md) · [Finite-sequence source](lean/finite-restarts.lean)
 
 The five declarations for Cycle 15 keep the same command. The allowance bound, the check of the worked input’s assumptions and the application of the bound to that input list only `propext`. The example’s exact values and the rejected zero-allowance variant list no axiom dependencies. [Restart allowances in Lean](restart-allowances-lean.md)
+
+Cycle 17 records the squared area comparison and its two examples. All six declarations list only `propext`. [Area distortion in Lean](area-distortion-lean.md) · [Area-distortion source](lean/area-distortion.lean)

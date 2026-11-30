@@ -28,4 +28,5 @@ The Poincaré conjecture is settled. Grigori Perelman solved it in three preprin
 - [Allow a small rise at each restart](restart-allowances.md) shows how the model keeps track of two specified allowances.
 - [Restart allowances in Lean](restart-allowances-lean.md) checks the finite-list comparison and the false zero-allowance bound.
 - [From distance stretch to area stretch](area-distortion.md) compares two exact scaling examples inspired by the surgery maps.
+- [Area distortion in Lean](area-distortion-lean.md) checks the squared bound and exact examples.
 - [Licence](LICENSE.md) covers the original notes and code.
