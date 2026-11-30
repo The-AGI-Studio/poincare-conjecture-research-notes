@@ -35,3 +35,5 @@ In the irreducible-component argument, Perelman’s comparison identifies a surv
 Morgan and Tian state the corresponding one-sided comparison directly for their loop-and-disk width along a surviving component. At the surgery time the new width is bounded by the lower limit of the widths before surgery. Multiplying both sides by the continuous positive integrating factor keeps that inequality. The model represents this condition by a signed restart change. The geometric width, the comparison maps and the tracking of a nontrivial class belong to the cited argument. [Morgan and Tian, Propositions 15.12 and 18.18 and Claim 18.22](https://arxiv.org/pdf/math/0607607)
 
 [Replay the width model and the two-restart comparison in Lean.](width-lean.md)
+
+[Carry the comparison through any finite sequence.](finite-restarts.md)
