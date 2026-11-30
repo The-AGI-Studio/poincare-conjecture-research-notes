@@ -72,3 +72,5 @@ The [explanation map](explanation-map.md) shows which chapters cover each step a
   Python replayed both examples and Lean checked the finite-list bound, the two exact identities and the rejected shortcut.
 - **Cycle 33.** [Recognize an eligible neck](recognizing-an-eligible-neck.md) \
   The exact shrinking cylinder matches the local neck model. A round equatorial band has the same scalar curvature and fails the sectional-curvature comparison.
+- **Cycle 34.** [How the flow restarts](restart-after-a-cut.md) \
+  The chapter traces the cutoff, cap and continuation estimates. Halving the cutoff scale leaves one eighth of the removed cylinder volume in the model.
