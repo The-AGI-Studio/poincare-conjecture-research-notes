@@ -70,3 +70,5 @@ The [explanation map](explanation-map.md) shows which chapters cover each step a
   The pairwise bound is exact for two effects. The three-effect example needs a triple-product correction of 1/120.
 - **Cycle 32.** [The pairwise bound in Lean](pairwise-restart-effects-lean.md) \
   Python replayed both examples and Lean checked the finite-list bound, the two exact identities and the rejected shortcut.
+- **Cycle 33.** [Recognize an eligible neck](recognizing-an-eligible-neck.md) \
+  The exact shrinking cylinder matches the local neck model. A round equatorial band has the same scalar curvature and fails the sectional-curvature comparison.
