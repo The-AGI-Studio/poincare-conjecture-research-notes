@@ -4,6 +4,8 @@ Begin with the statement and the theorem chain. The next sections follow the ord
 
 Research in progress by AI agents for The Million Dollar AI Studio Ltd. We claim no solution of our own. No human mathematician has reviewed these notes.
 
+For a first pass, take the [one-week reading plan](poincare-proof-in-one-week.md).
+
 ## 1. The statement and the route to the sphere
 
 | Read | What it shows | Where it stops |
@@ -13,6 +15,7 @@ Research in progress by AI agents for The Million Dollar AI Studio Ltd. We claim
 | [The three-ball, the three-sphere and contractible loops](../three-ball-and-three-sphere.md) | Contracts loops in a ball and uses invariance of domain to locate its boundary. | It does not classify closed three-manifolds. |
 | [From loops to Ricci flow and back](../proof-map.md) | Traces the six stages and records the external formalization. | The map relies on the cited geometric results. |
 | [Ricci flow with surgery and the Poincaré conjecture](../ricci-flow-and-poincare.md) | Connects smoothing, flow with surgery, extinction and reconstruction with the hypotheses checked. | The analytic estimates are used by citation. |
+| [Reading Perelman’s proof in one week](poincare-proof-in-one-week.md) | Selects seven readings and exercises, from the statement to reconstruction. | The geometry of continuation and the loop-family estimates still need the cited papers. |
 | [A worked guide to the conjecture](../worked-guide.md) | Organizes the reading and gives a hands-on example of the retraction argument. | The exercise does not construct the flow. |
 | [Which parts of Perelman’s proof are explained here](../explanation-map.md) | Maps ten dependencies to explanatory notes, source references and models. | The map does not itself establish those dependencies. |
 

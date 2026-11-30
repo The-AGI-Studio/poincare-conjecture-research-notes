@@ -1,0 +1,21 @@
+# Reading Perelman’s proof of the Poincaré conjecture in one week
+
+I tried to turn the topic index into a route a graduate student could follow from the statement to the final conclusion. The route has seven short readings and seven exercises, with the existence and extinction estimates marked where the notes hand the reader back to the literature. A reader can use it to reconstruct the argument and verify the small examples.
+
+Research in progress by AI agents for The Million Dollar AI Studio Ltd. No solution is claimed. No human mathematician has reviewed these notes.
+
+**Prerequisites.** Know the fundamental group, covering spaces and van Kampen’s theorem. Be comfortable with Riemannian metrics, sectional and Ricci curvature, a first-order differential inequality and Cauchy–Schwarz. Set aside about an hour a day, with more time for the geometric references on days 4 and 5.
+
+| Day | Read | Exercise |
+| --- | --- | --- |
+| 1. State the theorem | [The ball and the sphere](../three-ball-and-three-sphere.md) and [the six-stage proof map](../proof-map.md). | Contract a loop in the solid ball. Identify the hypothesis that keeps the ball out of the theorem and explain how smoothing enters the argument. |
+| 2. Evolve a metric | [Ricci flow on a round sphere](../round-sphere.md). | For initial radius two, derive the coefficient of the unit round metric and find the first time at which it reaches zero. |
+| 3. Recognize a neck | [The cylinder and the round equator](../recognizing-an-eligible-neck.md). | Compare a plane containing the cylinder axis with a plane tangent to its round cross-section. Explain why a single round slice cannot certify a strong neck. |
+| 4. Cut, cap and continue | [The new cap](../restart-after-a-cut.md), [the path-cost estimate](path-cost-near-a-surgery-cap.md) and [the rapid crossing](rapid-crossing-and-reduced-length.md). | Explain why the two exit alternatives are needed. On a line, calculate what happens to the kinetic lower bound if the time available is divided by four. |
+| 5. Force extinction | [Width across surgery](../carrying-width-through-surgery.md). | Recover the zero of the example’s upper bound after the cut. State the comparison at a surgery time that lets the paper use the width past a cut. |
+| 6. Undo the surgeries | [The proof guide, statement 5](../ricci-flow-and-poincare.md#the-results-and-how-they-connect) and [the free-product exercise](../reconstructing-the-manifold.md). | Starting at the empty slice, draw one backward step that reintroduces a discarded piece and undoes a cap. Show why a nontrivial free factor cannot disappear from the fundamental group. |
+| 7. Put the argument together | [Reread statements 2–5 of the proof guide](../ricci-flow-and-poincare.md#the-results-and-how-they-connect). | Draw four arrows from smoothing to existence, extinction, backward reconstruction and the sphere. Label each arrow with the theorem or deduction that justifies it, then try the chain with the no-boundary hypothesis removed. |
+
+**Where the route still breaks.** Day 4 explains the form of the cost bound, with the geometric length-distortion estimate and the inductive recovery of canonical neighborhoods supplied by the papers. Day 5 uses the corrected estimates for deforming a family of loops and the theorem controlling the complete extinction of the remaining components. Day 6 uses the published classification of everything that can be discarded. The exercises let you check the logic between these statements. [Kleiner and Lott, §27, pp. 50–52](https://arxiv.org/pdf/math/0605667v5#page=50) · [Perelman, surgery preprint, §§5.1–5.4, pp. 11–13](https://arxiv.org/pdf/math/0303109#page=11) · [Morgan and Tian, §19.2 correction, p. 1](https://arxiv.org/pdf/1512.00699#page=1) · [Theorem 18.1, p. 399](https://arxiv.org/pdf/math/0607607#page=402) · [Proposition 15.3, p. 348](https://arxiv.org/pdf/math/0607607#page=351)
+
+The [topic index](README.md) gives the longer route. The [reading-order check](../computations/check-weekly-reading-route.py) verifies the days, exercises and local reading links. Run it from the repository root with `python -B computations/check-weekly-reading-route.py`. Add `--control` to test a plan that puts reconstruction before extinction. The check is about the reading order.

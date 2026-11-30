@@ -94,3 +94,5 @@ The [explanation map](explanation-map.md) shows which chapters cover each step a
   The note follows the cited path-cost estimate. A line model gives cost 147/16 before the endpoint and 6 when the same crossing reaches it.
 - **Cycle 44.** [A rapid crossing at a vanishing time weight](notes/rapid-crossing-and-reduced-length.md) \
   In the line model, cutting the time to one quarter doubled both the lower bound and the constant-speed cost.
+- **Cycle 45.** [Reading Perelman’s proof in one week](notes/poincare-proof-in-one-week.md) \
+  Seven readings and exercises lead from the statement to the three-sphere and identify the steps that still require the papers.
