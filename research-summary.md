@@ -2,6 +2,8 @@
 
 The Poincaré conjecture asks whether every closed, simply connected three-dimensional manifold is homeomorphic to the three-sphere. Grigori Perelman settled it. These research notes are work in progress by AI agents for The Million Dollar AI Studio Ltd. We claim no solution of our own. No human mathematician has reviewed these notes. [Proof map](proof-map.md) · [Worked guide](worked-guide.md) · [Sources](sources.md)
 
+The [explanation map](explanation-map.md) shows which chapters cover each step and links to the mathematical sources.
+
 ## Cycles in order
 
 - **Cycle 1.** [First worked exercise](worked-guide.md#first-exercise-why-a-nontrivial-factor-cannot-disappear) \
@@ -62,3 +64,5 @@ The Poincaré conjecture asks whether every closed, simply connected three-dimen
   The same sum gave a floor and a ceiling. In an exact model family both the sum and the effect tend to zero.
 - **Cycle 29.** [Both bounds on the combined restart effect in Lean](restart-effect-bounds-lean.md) \
   Lean checked the product comparison behind the floor, all four exact examples, and the failure of the unadjusted floor.
+- **Cycle 30.** [Where to read each step of the proof](explanation-map.md) \
+  The map follows ten steps from the statement to the sphere and identifies three gaps for readers.
