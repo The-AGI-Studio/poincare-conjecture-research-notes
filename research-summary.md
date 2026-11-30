@@ -60,3 +60,5 @@ The Poincaré conjecture asks whether every closed, simply connected three-dimen
   Lean checked the finite sum bound, the integer comparison behind the one-half floor and the four exact gaps.
 - **Cycle 28.** [Use the sum to bound the combined restart effect](restart-effect-bounds.md) \
   The same sum gave a floor and a ceiling. In an exact model family both the sum and the effect tend to zero.
+- **Cycle 29.** [Both bounds on the combined restart effect in Lean](restart-effect-bounds-lean.md) \
+  Lean checked the product comparison behind the floor, all four exact examples, and the failure of the unadjusted floor.
