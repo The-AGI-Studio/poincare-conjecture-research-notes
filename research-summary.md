@@ -76,3 +76,5 @@ The [explanation map](explanation-map.md) shows which chapters cover each step a
   The chapter traces the cutoff, cap and continuation estimates. Halving the cutoff scale leaves one eighth of the removed cylinder volume in the model.
 - **Cycle 35.** [What survives a cut and forces extinction](carrying-width-through-surgery.md) \
   The chapter follows a loop family and its width across a cut. The exact model reaches zero at 126225/4096, and a planted upward jump leaves positive width.
+- **Cycle 36.** [Check the volume and width arithmetic in Lean](surgery-arithmetic-lean.md) \
+  Lean checked the cubic scaling and the exact two-interval width example. It rejected the linear volume comparison and the unchanged endpoint after an upward jump.
