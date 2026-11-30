@@ -56,7 +56,7 @@ The numerator is zero at the ratio $`a^2/(4b^2)`$. For rational inputs the file 
    lean lean/width.lean
    ```
 
-   Replay the finite-sequence induction and counterexample with this command.
+   Replay the finite-sequence induction, two-restart comparison and their counterexamples with this command.
 
    ```sh
    lean lean/finite-restarts.lean
@@ -64,4 +64,4 @@ The numerator is zero at the ratio $`a^2/(4b^2)`$. For rational inputs the file 
 
    The three earlier commands exited zero in both the authoring and independent replays. The files add no axioms. The retraction declarations list none, the seven round-sphere declarations list `propext`, and the eight width declarations list `propext`. The width declaration `bound_across_two_restarts` also lists `Classical.choice` and `Quot.sound`. [Width source](lean/width.lean) · [Width computation](width-lean.md) · [Round-sphere source](lean/round-sphere.lean) · [Retraction source](lean/retract.lean)
 
-The authoring run for the finite-sequence file also exited zero. The two bounds list only `propext`, and the other three declarations list no axioms. [Finite-sequence computation](finite-restarts-lean.md) · [Finite-sequence source](lean/finite-restarts.lean)
+The authoring run for the finite-sequence file exited zero. The two Cycle 11 bounds list only `propext`, and its other three declarations list no axiom dependencies. The Cycle 13 local-bounds induction, two-restart special case and worked input also list only `propext`. Its false-variant declaration lists no axiom dependencies. [Finite-sequence computation](finite-restarts-lean.md) · [Two-restart computation](two-restart-lean.md) · [Finite-sequence source](lean/finite-restarts.lean)

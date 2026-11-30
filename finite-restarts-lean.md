@@ -24,4 +24,4 @@ The file also checks the exact list from the Python example in units of $`1/32`$
 lean lean/finite-restarts.lean
 ```
 
-Use the pinned Lean 4.8.0 release. Lean reports `propext` as the sole axiom dependency of `finite_change_bound` and `finite_width_bound`. The two sample declarations and the counterexample declaration report no axiom dependencies. The file adds no axioms. [Setup and replay for every Lean file](lean-replay.md#replay-every-lean-file)
+Use the pinned Lean 4.8.0 release. For the original Cycle 11 declarations, Lean reports `propext` as the sole axiom dependency of `finite_change_bound` and `finite_width_bound`. The two sample declarations and the counterexample declaration report no axiom dependencies. The file adds no axioms. [Cycle 13 extension](two-restart-lean.md) · [Setup and replay for every Lean file](lean-replay.md#replay-every-lean-file)
