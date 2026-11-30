@@ -18,5 +18,5 @@ The Poincaré conjecture is settled. Grigori Perelman solved it in three preprin
 - [Round three-sphere under Ricci flow](round-sphere.md) derives an exact extinction time and shows where general flows need surgery.
 - [What changes when a neck is cut?](neck-surgery.md) works two cut-and-cap cases and checks the incidence bookkeeping in Lean.
 - [Why the flow goes extinct](finite-extinction.md) works an exact width comparison and identifies the estimates needed at surgery.
-- [Lean source](lean/retract.lean) includes the candidate lemma, an axiom check, and a counterexample to dropping its key assumption.
+- [Round-sphere arithmetic in Lean and replay setup](lean-replay.md) checks the model’s zero times and gives the exact commands for every Lean file.
 - [Licence](LICENSE.md) covers the original notes and code.

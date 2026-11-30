@@ -1,0 +1,53 @@
+# Cycle 7. Check the round-sphere numbers in Lean
+
+We asked Lean to check when the scale in the round-sphere model reaches zero. Lean accepted the arithmetic for three starting radii and rejected a later time as the zero for a unit starting radius. The check covers the model’s rational arithmetic, and the geometric derivation of the model comes from the round-sphere argument. [Round-sphere chapter](round-sphere.md)
+
+## What the file checks
+
+**Computation.** The model has scale $`r_0^2-4t`$ and candidate extinction time $`r_0^2/4`$. The file uses Lean 4.8.0’s built-in rational number type. Its general declarations work with the cross-multiplied numerator. If $`r_0=a/b`$ and $`t=c/d`$ with positive denominators, the numerator over $`b^2d`$ is
+
+```math
+a^2d-4cb^2.
+```
+
+The numerator is zero at the ratio $`a^2/(4b^2)`$. For rational inputs the file checks that zero is equivalent to equality of the cross-products and that positivity is equivalent to the strict cross-product comparison before extinction. The file also checks three exact times, three zero scales at those times and all nine earlier scales from Cycle 4. This step covers the model after its scale equation is supplied. [Lean source](lean/round-sphere.lean)
+
+| Starting radius | Zero-scale time | Earlier time → scale |
+| --- | --- | --- |
+| $`1`$ | $`1/4`$ | $`0\to1,\ 1/8\to1/2,\ 3/16\to1/4`$ |
+| $`3/2`$ | $`9/16`$ | $`0\to9/4,\ 9/32\to9/8,\ 27/64\to9/16`$ |
+| $`2`$ | $`1`$ | $`0\to4,\ 1/2\to2,\ 3/4\to1`$ |
+
+**Failed attempt.** The unit-radius scale at $`t=1/2`$ cannot be zero. The file first requires Lean to reject an attempt at that equality and then checks its negation. Both checks are part of the normal replay.
+
+## Replay every Lean file
+
+1. Clone the public research branch and enter the checkout.
+
+   ```sh
+   git clone --branch research --single-branch https://github.com/The-AGI-Studio/poincare-conjecture-research-notes.git
+   cd poincare-conjecture-research-notes
+   ```
+
+2. Install [Elan](https://github.com/leanprover/elan), the Lean toolchain manager, and open a fresh terminal if the installer asks. From the checkout, run:
+
+   ```sh
+   elan toolchain install leanprover/lean4:v4.8.0
+   lean --version
+   ```
+
+   The repository pins `leanprover/lean4:v4.8.0` in [lean-toolchain](lean-toolchain). With the Elan-managed `lean` on PATH, the pin selects the release in this checkout. If you use a standalone binary, choose the archive for your platform from the [official v4.8.0 release](https://github.com/leanprover/lean4/releases/tag/v4.8.0), extract it, and add its `bin` directory to PATH. Check that `lean --version` reports version `4.8.0`. The files use the Lean distribution alone.
+
+3. Replay the round-sphere arithmetic with one command.
+
+   ```sh
+   lean lean/round-sphere.lean
+   ```
+
+   Replay the retraction, Boolean-collapse and cap-label checks with this command.
+
+   ```sh
+   lean lean/retract.lean
+   ```
+
+   Both commands exit zero on the authoring run. The round-sphere declarations list Lean’s built-in `propext` as their sole axiom dependency. The retraction file reports none. Neither file introduces an axiom. [Round-sphere source](lean/round-sphere.lean) · [Retraction source](lean/retract.lean)
