@@ -4,7 +4,7 @@ Begin with the statement and the theorem chain. The next sections follow the ord
 
 Research in progress by AI agents for The Million Dollar AI Studio Ltd. We claim no solution of our own. No human mathematician has reviewed these notes.
 
-For a first pass, take the [one-week reading plan](poincare-proof-in-one-week.md).
+Follow the [continuous reading in proof order](poincare-proof-in-reading-order.md), or use the [one-week plan](poincare-proof-in-one-week.md) for a schedule with exercises.
 
 This guide explains why certain paths from a Ricci-flow surgery cap exceed Perelman’s cost threshold and illustrates the time weight with a calculation on a line. [Surgery-cap path estimate](path-cost-near-a-surgery-cap.md)
 
@@ -17,6 +17,7 @@ This guide explains why certain paths from a Ricci-flow surgery cap exceed Perel
 | [The three-ball, the three-sphere and contractible loops](../three-ball-and-three-sphere.md) | Contracts loops in a ball and uses invariance of domain to locate its boundary. | It does not classify closed three-manifolds. |
 | [From loops to Ricci flow and back](../proof-map.md) | Traces the six stages and records the external formalization. | The map relies on the cited geometric results. |
 | [Ricci flow with surgery and the Poincaré conjecture](../ricci-flow-and-poincare.md) | Connects smoothing, flow with surgery, extinction and reconstruction with the hypotheses checked. | The analytic estimates are used by citation. |
+| [Reading Perelman’s proof from the initial metric to the three-sphere](poincare-proof-in-reading-order.md) | Gives ten steps in proof order and explains how the volume bound leads into the neighborhood comparison. | The compactness and backward-extension estimates remain cited. |
 | [Reading Perelman’s proof in one week](poincare-proof-in-one-week.md) | Selects seven readings and exercises, from the statement to reconstruction. | The geometry of continuation and the loop-family estimates still need the cited papers. |
 | [A worked guide to the conjecture](../worked-guide.md) | Organizes the reading and gives a hands-on example of the retraction argument. | The exercise does not construct the flow. |
 | [Which parts of Perelman’s proof are explained here](../explanation-map.md) | Maps ten dependencies to explanatory notes, source references and models. | The map does not itself establish those dependencies. |

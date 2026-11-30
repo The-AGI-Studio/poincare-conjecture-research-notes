@@ -102,3 +102,5 @@ The [explanation map](explanation-map.md) shows which chapters cover each step a
   The corrected family estimate uses both initial length and initial total curvature, and a scalar example detects the omitted term.
 - **Cycle 48.** [Contracting a family of short loops](notes/contracting-a-family-of-short-loops.md) \
   Each short loop contracts continuously to its marked point, but the sphere of marked points can still have degree one after projection.
+- **Cycle 49.** [Reading Perelman’s proof from the initial metric to the three-sphere](notes/poincare-proof-in-reading-order.md) \
+  Ten connected readings lead through the proof, with a bridge from scale-invariant volume to ancient comparison and neck selection.

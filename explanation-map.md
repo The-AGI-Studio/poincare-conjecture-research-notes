@@ -2,6 +2,8 @@
 
 We traced the route from the statement of the Poincaré conjecture to the conclusion that the manifold is a three-sphere. We found ten steps in that route and identified three places where the current guide leaves the most work to the reader. This is a map of the explanation, with the published mathematics and the repository’s model calculations identified at each step.
 
+For the revised reading, including the bridge from noncollapsing to the neighborhood comparison, see [Reading Perelman’s proof from the initial metric to the three-sphere](notes/poincare-proof-in-reading-order.md).
+
 ## Follow the proof in order
 
 The route below follows Perelman’s finite-extinction argument for the Poincaré case. The sources include Hamilton’s and Moise’s inputs, Perelman’s three preprints, and the published accounts that expand their arguments. **Explains** means a chapter walks through the named part or its stated special case. **Cites** means the reader has to follow the source for the central inference. **Models** means the chapter calculates in a simpler setting and the source supplies the general step. The [proof and formalization map](proof-map.md) gives the original statement and tracks the separate outside Lean formalization.
