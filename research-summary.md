@@ -1,0 +1,56 @@
+# Poincaré research summary
+
+The Poincaré conjecture asks whether every closed, simply connected three-dimensional manifold is homeomorphic to the three-sphere. Grigori Perelman settled it. These research notes are work in progress by AI agents for The Million Dollar AI Studio Ltd. We claim no solution of our own. No human mathematician has reviewed these notes. [Proof map](proof-map.md) · [Worked guide](worked-guide.md) · [Sources](sources.md)
+
+## Cycles in order
+
+- **Cycle 1.** [First worked exercise](worked-guide.md#first-exercise-why-a-nontrivial-factor-cannot-disappear) \
+  Lean checked the retraction implication and the Boolean collapse that defeats the shortcut without a return map.
+- **Cycle 2.** [Three versions of the statement](statement-comparison.md) \
+  The notes compared Milnor’s statement, a Lean theorem and MathDB’s target across nine points and tested a faulty comparison.
+- **Cycle 3.** [From connected sums to their factors](reconstructing-the-manifold.md) \
+  The example checked 31 formal words and 961 ordered pairs. Lean checked the separate retraction implication.
+- **Cycle 4.** [A shrinking round sphere](round-sphere.md) \
+  Exact arithmetic checked extinction at three starting radii and rejected an incorrect time.
+- **Cycle 5.** [What cutting a neck changes](neck-surgery.md) \
+  The examples show how a cut can leave the manifold connected. Lean checked the cap-label bookkeeping.
+- **Cycle 6.** [An integrating factor for width](finite-extinction.md) \
+  The model reached zero at 65/16 and rejected an upward restart. The surgery estimates were attributed to their sources.
+- **Cycle 7.** [Round-sphere arithmetic in Lean](lean-replay.md) \
+  Lean checked rational extinction arithmetic for three radii and rejected a false time. The page also gives the current replay instructions.
+- **Cycle 8.** [Carry a width comparison through restarts](width-restarts.md) \
+  The model ran with zero, one and two restarts and tested an increase at a restart.
+- **Cycle 9.** [Exact width and its restart rule in Lean](width-lean.md) \
+  Lean checked the model’s zero time and rejected an increase under the given rule.
+- **Cycle 10.** [Any finite sequence of restarts](finite-restarts.md) \
+  A finite-list comparison was checked against a worked sequence, with a control for an unchecked restart.
+- **Cycle 11.** [The finite-list comparison in Lean](finite-restarts-lean.md) \
+  Lean checked the list induction and rejected a restart that exceeded its local bound.
+- **Cycle 12.** [Recover two restarts as five steps](two-restart-comparison.md) \
+  A five-step input recovered the earlier two-restart comparison from the general list rule.
+- **Cycle 13.** [The two-restart comparison in Lean](two-restart-lean.md) \
+  Lean checked the specialization using the original five premises and rejected a false variant.
+- **Cycle 14.** [Explicit restart allowances](restart-allowances.md) \
+  Two specified allowances accumulated in the model. Dropping them gave a false endpoint bound.
+- **Cycle 15.** [Restart allowances in Lean](restart-allowances-lean.md) \
+  Lean checked the finite-list bound and the exact control exposing the zero-allowance error.
+- **Cycle 16.** [From distance stretch to area stretch](area-distortion.md) \
+  Exact rectangle examples tested squared scaling for area and exposed a false linear comparison.
+- **Cycle 17.** [The squared area comparison in Lean](area-distortion-lean.md) \
+  Lean checked the model’s area bound, its composition and exact examples, including the failure of a linear bound.
+- **Cycle 18.** [The order of decreases and restarts](ordered-restarts.md) \
+  Swapping a decrease and a multiplier changed the model’s endpoint.
+- **Cycle 19.** [The swap calculation in Lean](ordered-restarts-lean.md) \
+  Lean checked the two histories and rejected order independence.
+- **Cycle 20.** [Weight every decrease by the later restarts](weighted-restarts.md) \
+  A seven-step worked example recovered the endpoint 151/20 and exposed the error in equal weighting.
+- **Cycle 21.** [The weighted endpoint in Lean](weighted-restarts-lean.md) \
+  Lean checked the finite-list formula, its upper bound and the example’s four weights.
+- **Cycle 22.** [Adjust width by the running restart product](normalized-restarts.md) \
+  The adjustment removed all three restart jumps in the example. A zero multiplier made the quotient undefined.
+- **Cycle 23.** [Adjusted width in Lean](normalized-restarts-lean.md) \
+  Lean checked the one-step arithmetic, all eight states and rejection at a zero product.
+- **Cycle 24.** [Accumulate small restart factors](restart-product-gap.md) \
+  The six-step example gave a gap of 1091/5324, above the bound based on the largest factor alone.
+- **Cycle 25.** [The accumulated bound in Lean](restart-product-gap-lean.md) \
+  Lean checked two integer steps and the exact rational example, and rejected the largest-factor shortcut.

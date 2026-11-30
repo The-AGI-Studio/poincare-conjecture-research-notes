@@ -2,6 +2,8 @@
 
 Imagine trying to pull a loop tight without lifting it from the space it lies in. On a two-sphere the loop can contract. On the surface of a torus, there are loops that cannot. In John Milnor’s official description, the Poincaré conjecture says that every closed, simply connected three-dimensional manifold is homeomorphic to the three-sphere. The table follows the proof and outlines exercises for each stage. The worked exercise below develops the retraction used in the connected-sum argument. [Clay overview](https://www.claymath.org/millennium/poincare-conjecture/) · [Proof and formalization map](proof-map.md)
 
+For the sequence of model calculations and Lean checks, see the [research summary](research-summary.md).
+
 | Chapter | Worked example | Reading |
 | --- | --- | --- |
 | 1. What a loop can tell you | Compare a contractible latitude on a two-sphere with a loop winding once around a torus. Explain how the three-sphere differs from a solid three-ball. | [Milnor, §1](https://www.claymath.org/wp-content/uploads/2022/06/poincare.pdf) |
