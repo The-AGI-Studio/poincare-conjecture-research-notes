@@ -13,6 +13,7 @@ This guide explains why certain paths from a Ricci-flow surgery cap exceed Perel
 | Read | What it shows | Where it stops |
 | --- | --- | --- |
 | [Poincaré conjecture research notes](../README.md) | Introduces the theorem, the guide and the status of the work. | The opening does not derive the theorem. |
+| [Five words for reading Perelman’s proof](five-terms-in-perelmans-proof.md) | Defines neck, cap, noncollapsing, width and extinction with one example and a source location each. | The examples illustrate individual terms. The cited papers supply the estimates. |
 | [Three precise statements of the conjecture](../statement-comparison.md) | Compares Milnor’s statement, the Lean library theorem and MathDB’s frozen target. | It does not independently recheck the external formalization. |
 | [The three-ball, the three-sphere and contractible loops](../three-ball-and-three-sphere.md) | Contracts loops in a ball and uses invariance of domain to locate its boundary. | It does not classify closed three-manifolds. |
 | [From loops to Ricci flow and back](../proof-map.md) | Traces the six stages and records the external formalization. | The map relies on the cited geometric results. |

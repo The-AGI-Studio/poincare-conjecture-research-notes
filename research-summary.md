@@ -110,3 +110,5 @@ The [explanation map](explanation-map.md) shows which chapters cover each step a
   One evolving family, a finite sample and two annulus comparisons turn individual estimates into an estimate at every parameter.
 - **Cycle 52.** [Why a small connecting annulus stays small under Ricci flow](notes/connecting-annulus-area-under-ricci-flow.md) \
   Gauss–Bonnet removes the disk term from the annulus inequality. Two shrinking circles leave the flat ring’s area constant.
+- **Cycle 53.** [Five words for reading Perelman’s proof](notes/five-terms-in-perelmans-proof.md) \
+  Five picture-free examples connect the terms to their uses, and the width example rejects choosing the cheapest loop first.
