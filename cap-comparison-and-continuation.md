@@ -1,6 +1,6 @@
 # Cycle 37. Why the next smooth interval can continue
 
-We tested how the size and duration of a model cap comparison change when the cutoff neck is halved. The comparison radius halved, and its time window fell from $`3/64`$ to $`3/256`$. This example illustrates the units used in the continuation argument, while the cited estimates show why a real flow can proceed after a cut.
+We tested how the size and duration of a model cap comparison change when the cutoff neck is halved. The comparison radius halved, and its time window fell from $`3/64`$ to $`3/256`$. The example checks the units of the proposed comparison window, while the cited geometric estimates govern continuation and allow a later surgery to end the local comparison early.
 
 ## What the new metric has to carry forward
 
