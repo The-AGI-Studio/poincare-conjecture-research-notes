@@ -32,7 +32,7 @@ a = r(i(a)) = r(i(a')) = a'.
 
 Run `lean lean/retract.lean` with Lean 4.8.0. The file uses Lean’s bundled core library. The `#print axioms` commands report each declaration’s axiom dependencies.
 
-**Cycle 1 run.** The authoring lane reports two successful Lean 4.8.0 runs and empty axiom lists for both declarations. The repository provides the source and replay command. An independent run has yet to be recorded. [Chapter 6](reconstructing-the-manifold.md) extends the file with the injectivity implication.
+**Cycle 1 run.** The authoring lane reports two successful Lean 4.8.0 runs and empty axiom lists for both declarations. The repository provides the source and replay command. An independent reviewer later replayed both the original file and its expanded version with Lean 4.8.0. Both runs exited zero and every declaration in each file reported no axiom dependencies. [Chapter 6](reconstructing-the-manifold.md) extends the file with the injectivity implication.
 
 The following scratch attempt tried to get equality of the inputs from a constant function. Lean rejected it. The marked justification already requires the equality it is trying to recover.
 

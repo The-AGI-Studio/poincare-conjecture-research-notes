@@ -56,4 +56,4 @@ The numerator is zero at the ratio $`a^2/(4b^2)`$. For rational inputs the file 
    lean lean/width.lean
    ```
 
-   All three commands exit zero on the authoring run. None of the files introduces an axiom. The round-sphere declarations list Lean’s built-in `propext`, and the retraction declarations list no axioms. The width file prints the dependencies for each check. [Width source](lean/width.lean) · [Width computation](width-lean.md) [Round-sphere source](lean/round-sphere.lean) · [Retraction source](lean/retract.lean)
+   All three commands exited zero in both the authoring and independent replays. The files add no axioms. The retraction declarations list none, the seven round-sphere declarations list `propext`, and the eight width declarations list `propext`. The width declaration `bound_across_two_restarts` also lists `Classical.choice` and `Quot.sound`. [Width source](lean/width.lean) · [Width computation](width-lean.md) · [Round-sphere source](lean/round-sphere.lean) · [Retraction source](lean/retract.lean)
