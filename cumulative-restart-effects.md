@@ -4,13 +4,7 @@ We tested whether many small changes can leave a lasting gap between two model h
 
 ## Add the individual effects
 
-**Computation.** For a restart multiplier $`m_j\ge 1`$, write $`e_j=1-1/m_j`$ for its fractional effect. Let $`E_j=1-1/P_j`$, where $`P_j`$ is the product through that restart. Then $`0\le e_j<1`$ and # Cycle 26. Add the effects of small restarts
-
-We tested whether many small changes can leave a lasting gap between two model histories. Adding the individual effects gave an upper bound, but the model gap stayed at least one half as the restart factors approached one. This is an exact calculation about a model, and the geometric estimates for Ricci flow with surgery come from the cited papers.
-
-## Add the individual effects
-
-**Computation.** For a restart multiplier $`m_j\ge 1`$, write $`e_j=1-1/m_j`$ for its fractional effect. Let $`E_j=1-1/P_j`$, where $`P_j`$ is the product through that restart. Then $`0\le e_j<1`$ and 0\le E_j<1`$. Multiplying the remaining fractions gives the update
+**Computation.** For a restart multiplier $`m_j\ge 1`$, write $`e_j=1-1/m_j`$ for its fractional effect. Let $`E_j=1-1/P_j`$, where $`P_j`$ is the product through that restart. Then $`0\le e_j<1`$ and $`0\le E_j<1`$. Multiplying the remaining fractions gives the update
 
 ```math
 E_j=E_{j-1}+e_j-E_{j-1}e_j.
