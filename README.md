@@ -20,4 +20,5 @@ The Poincaré conjecture is settled. Grigori Perelman solved it in three preprin
 - [Why the flow goes extinct](finite-extinction.md) works an exact width comparison and identifies the estimates needed at surgery.
 - [Carry the width bound through restarts](width-restarts.md) checks the comparison across zero, one and two simulated surgeries.
 - [Round-sphere arithmetic in Lean and replay setup](lean-replay.md) checks the model’s zero times and gives the exact commands for every Lean file.
+- [Width model in Lean](width-lean.md) checks the exact zero time and why an upward restart fails.
 - [Licence](LICENSE.md) covers the original notes and code.
