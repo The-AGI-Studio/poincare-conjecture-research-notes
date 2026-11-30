@@ -1,0 +1,30 @@
+name: Research notes checks
+
+"on":
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    name: Notes and Lean replay
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Check notes and replay Lean
+        shell: bash
+        run: |
+          if ! command -v lean >/dev/null 2>&1; then
+            lean_dir="$(mktemp -d)"
+            curl --fail --location --retry 2 --silent --show-error \
+              https://github.com/leanprover/lean4/releases/download/v4.8.0/lean-4.8.0-linux.tar.zst \
+              --output "$lean_dir/lean.tar.zst"
+            tar --zstd -xf "$lean_dir/lean.tar.zst" -C "$lean_dir"
+            export PATH="$lean_dir/lean-4.8.0-linux/bin:$PATH"
+          fi
+          python -B checks/test_release_check.py
+          python -B checks/release_check.py

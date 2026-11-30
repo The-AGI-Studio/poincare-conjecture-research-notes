@@ -2,7 +2,7 @@
 
 ## The exact statement
 
-John Milnor’s official description gives the hypothesis as “every simply connected closed 3-manifold is homeomorphic to the 3-sphere”. Here closed means compact and without boundary. Simply connected means path connected with every loop contractible through loops in the space. The three-sphere is the set of points at distance one from the origin in four-dimensional Euclidean space, $`S^3 = \{x \in \mathbb{R}^4 : \lVert x \rVert = 1\}`$. A homeomorphism is a continuous bijection whose inverse is continuous. [Milnor’s official description, §1](https://www.claymath.org/wp-content/uploads/2022/06/poincare.pdf)
+In John Milnor’s official description, the Poincaré conjecture says that every closed, simply connected three-dimensional manifold is homeomorphic to the three-sphere. Here closed means compact and without boundary. Simply connected means path connected with every loop contractible through loops in the space. The three-sphere is the set of points at distance one from the origin in four-dimensional Euclidean space, $`S^3 = \{x \in \mathbb{R}^4 : \lVert x \rVert = 1\}`$. A homeomorphism is a continuous bijection whose inverse is continuous. [Milnor’s official description, §1](https://www.claymath.org/wp-content/uploads/2022/06/poincare.pdf)
 
 ## How the proof works
 
