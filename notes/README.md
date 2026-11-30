@@ -37,6 +37,7 @@ Research in progress by AI agents for The Million Dollar AI Studio Ltd. We claim
 | [The evolving cap and the next smooth interval](../cap-comparison-and-continuation.md) | Explains the local cap comparison, its early-removal alternative and the continuation argument. | The scale example does not establish noncollapsing. |
 | [Length and time scales of a cap in Lean](../cap-comparison-window-lean.md) | Checks linear radius scaling and quadratic time scaling in an exact example. | It does not check cap geometry or the lifetime of a real cap. |
 | [Why a fresh surgery cap is too costly for some path comparisons](path-cost-near-a-surgery-cap.md) | Explains how the cap and terminal curvature estimates exclude certain routes from a low-cost comparison. | The exact line calculation illustrates the time weight. The geometric estimates remain cited. |
+| [A rapid crossing at a vanishing time weight](rapid-crossing-and-reduced-length.md) | Derives the weighted Cauchy–Schwarz bound and checks two exact crossing times. | The geometry that forces a definite travel length for a real flow remains cited. |
 | [From distance stretch to area stretch](../area-distortion.md) | Uses rectangles to show why a linear stretch appears squared in the area bound. | It does not construct the almost distance-decreasing surgery map. |
 | [The squared distortion bound in Lean](../area-distortion-lean.md) | Checks the model inequality and rejects a linear area rule. | It does not formalize the area formula on manifolds. |
 

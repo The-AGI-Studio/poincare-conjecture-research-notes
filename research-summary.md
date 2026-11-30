@@ -92,3 +92,5 @@ The [explanation map](explanation-map.md) shows which chapters cover each step a
   The candidate gives a results table, source and replay routes, citation metadata and a way to report corrections.
 - **Cycle 43.** [Why a fresh surgery cap is too costly for some path comparisons](notes/path-cost-near-a-surgery-cap.md) \
   The note follows the cited path-cost estimate. A line model gives cost 147/16 before the endpoint and 6 when the same crossing reaches it.
+- **Cycle 44.** [A rapid crossing at a vanishing time weight](notes/rapid-crossing-and-reduced-length.md) \
+  In the line model, cutting the time to one quarter doubled both the lower bound and the constant-speed cost.
