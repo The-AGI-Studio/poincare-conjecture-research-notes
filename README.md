@@ -12,5 +12,6 @@ The Poincaré conjecture is settled. Grigori Perelman solved it in three preprin
 - [Source audit](sources.md) records who says what and where the verification applies.
 - [Proof and formalization map](proof-map.md) gives the exact statement and traces the source for each major step.
 - [Chapter plan and first worked step](worked-guide.md) starts with the algebra used to rule out nontrivial pieces when the fundamental group is trivial.
+- [How the factors survive reconstruction](reconstructing-the-manifold.md) works a free-product example and extends the Lean check.
 - [Lean source](lean/retract.lean) includes the candidate lemma, an axiom check, and a counterexample to dropping its key assumption.
 - [Licence](LICENSE.md) covers the original notes and code.

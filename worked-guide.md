@@ -9,7 +9,7 @@ Imagine trying to pull a loop tight without lifting it from the space it lies in
 | 3. What a singularity looks like up close | Rescale a product cylinder $`S^2 \times \mathbb{R}`$ and track its sectional curvatures. Use it to motivate the neck model. | [Kleiner and Lott](https://arxiv.org/abs/math/0605667) |
 | 4. What surgery changes | Compare a separating cut in a connected sum with a nonseparating sphere cut in $`S^2 \times S^1`$. Record what capping does in each case. | [Perelman’s surgery preprint](https://arxiv.org/abs/math/0303109) · [Liao](https://mathdb.com/abs/2611.00062) |
 | 5. Why the flow goes extinct | Apply an integrating factor to a simplified width inequality. Identify the extra facts that let the real inequality survive surgery. | [Perelman’s extinction preprint](https://arxiv.org/abs/math/0307245) · [Morgan and Tian](https://www.claymath.org/resource/ricci-flow-and-the-poincare-conjecture/) |
-| 6. How the original manifold is recovered | Work through the retraction onto a factor of a free product. Apply it to the connected-sum argument and explain the role of smoothing. | [First exercise below](#first-exercise-why-a-nontrivial-factor-cannot-disappear) · [Lean topological endpoint](https://github.com/qinz1yang/differential-geometry/blob/788efe97894474c032de6dfb1289d515f613d15a/DifferentialGeometry/Topology/ThreeManifold/Poincare.lean) |
+| 6. How the original manifold is recovered | Work through the retraction onto a factor of a free product. Apply it to the connected-sum argument and explain the role of smoothing. | [Read Chapter 6](reconstructing-the-manifold.md) · [First exercise below](#first-exercise-why-a-nontrivial-factor-cannot-disappear) · [Lean topological endpoint](https://github.com/qinz1yang/differential-geometry/blob/788efe97894474c032de6dfb1289d515f613d15a/DifferentialGeometry/Topology/ThreeManifold/Poincare.lean) |
 | 7. What Lean checked | Compare three statements side by side: Milnor’s formulation, the library theorem and MathDB’s frozen target. Trace where each hypothesis enters. | [Milnor](https://www.claymath.org/wp-content/uploads/2022/06/poincare.pdf) · [Lean preprint](https://arxiv.org/abs/2609.33842) · [MathDB](https://mathdb.com/p/316224/poincare-conjecture) |
 
 ## First exercise: why a nontrivial factor cannot disappear
@@ -32,7 +32,7 @@ a = r(i(a)) = r(i(a')) = a'.
 
 Run `lean lean/retract.lean` with Lean 4.8.0. The file uses Lean’s bundled core library. The `#print axioms` commands report each declaration’s axiom dependencies.
 
-Lean 4.8.0 accepted the file twice and reported no axiom dependencies for either declaration. The example is a candidate pending independent review.
+During Cycle 1, Lean 4.8.0 accepted the two original declarations twice with no axiom dependencies. [Chapter 6](reconstructing-the-manifold.md) extends the file with the injectivity implication. The example is a candidate pending independent review.
 
 The following scratch attempt tried to get equality of the inputs from a constant function. Lean rejected it. The marked justification already requires the equality it is trying to recover.
 
