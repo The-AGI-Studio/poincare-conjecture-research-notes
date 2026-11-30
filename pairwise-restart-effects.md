@@ -13,7 +13,7 @@ B_j=B_{j-1}+e_j E_{j-1}.
 The earlier bound $`0\le E_{j-1}\le S_{j-1}`$ shows that this increment is nonnegative and at most $`e_j S_{j-1}`$. Each product of two distinct effects appears once when these upper bounds are added.
 
 ```math
-0\le S_n-E_n\le\sum_{1\le i<j\le n}e_i e_j.
+0\le S_n-E_n\le\sum_{j=1}^{n} e_j\sum_{i=1}^{j-1} e_i.
 ```
 
 For two restarts, expand the two factors. For three, multiply by the third factor and collect the terms.
