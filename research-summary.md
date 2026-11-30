@@ -108,3 +108,5 @@ The [explanation map](explanation-map.md) shows which chapters cover each step a
   A cut that interrupts the rescaled neighborhood calls for the cap comparison. A neighborhood that stays smooth can be extended backward.
 - **Cycle 51.** [From individual curve estimates to a continuous loop family](notes/from-curves-to-a-loop-family.md) \
   One evolving family, a finite sample and two annulus comparisons turn individual estimates into an estimate at every parameter.
+- **Cycle 52.** [Why a small connecting annulus stays small under Ricci flow](notes/connecting-annulus-area-under-ricci-flow.md) \
+  Gauss–Bonnet removes the disk term from the annulus inequality. Two shrinking circles leave the flat ring’s area constant.
