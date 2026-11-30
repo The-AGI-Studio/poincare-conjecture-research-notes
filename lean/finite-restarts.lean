@@ -138,4 +138,101 @@ theorem two_restart_false_variant_rejected :
 #print axioms worked_two_restart_case
 #print axioms two_restart_false_variant_rejected
 
+/-- A model step together with a permitted upward change at a restart. -/
+structure AllowanceStep where
+  step : Step
+  allowance : Int
+
+def AllowanceStep.netChange (entry : AllowanceStep) : Step :=
+  ⟨entry.step.advance, entry.step.widthChange - entry.allowance⟩
+
+def totalAllowance : List AllowanceStep → Int
+  | [] => 0
+  | entry :: rest => entry.allowance + totalAllowance rest
+
+/-- The coordinate moves forward or stays fixed. Allowances are nonnegative and
+    can be positive only at a restart, where the coordinate stays fixed. -/
+def AllowanceAdmissible : List AllowanceStep → Prop
+  | [] => True
+  | entry :: rest =>
+      (0 ≤ entry.step.advance ∧ 0 ≤ entry.allowance ∧
+        (entry.step.advance = 0 ∨ entry.allowance = 0)) ∧
+      entry.step.widthChange ≤ -(4 * entry.step.advance) + entry.allowance ∧
+      AllowanceAdmissible rest
+
+private theorem net_local_bounds (steps : List AllowanceStep)
+    (allowed : AllowanceAdmissible steps) : LocalBounds (steps.map AllowanceStep.netChange) := by
+  induction steps with
+  | nil => exact True.intro
+  | cons _ _ inductionHypothesis =>
+    exact ⟨Int.sub_right_le_of_le_add allowed.2.1, inductionHypothesis allowed.2.2⟩
+
+private theorem allowance_totals (steps : List AllowanceStep) :
+    totalAdvance (steps.map AllowanceStep.netChange) = totalAdvance (steps.map AllowanceStep.step) ∧
+    totalWidthChange (steps.map AllowanceStep.netChange) + totalAllowance steps =
+      totalWidthChange (steps.map AllowanceStep.step) := by
+  induction steps with
+  | nil => exact ⟨rfl, rfl⟩
+  | cons entry rest inductionHypothesis =>
+    constructor
+    · change entry.step.advance + totalAdvance (rest.map AllowanceStep.netChange) =
+        entry.step.advance + totalAdvance (rest.map AllowanceStep.step)
+      rw [inductionHypothesis.1]
+    · let netWidth := totalWidthChange (rest.map AllowanceStep.netChange)
+      change (entry.step.widthChange - entry.allowance + netWidth) +
+        (entry.allowance + totalAllowance rest) =
+        entry.step.widthChange + totalWidthChange (rest.map AllowanceStep.step)
+      rw [Int.add_assoc (entry.step.widthChange - entry.allowance),
+        Int.add_left_comm netWidth entry.allowance,
+        ← Int.add_assoc (entry.step.widthChange - entry.allowance) entry.allowance,
+        Int.sub_add_cancel]
+      exact congrArg (Int.add entry.step.widthChange) inductionHypothesis.2
+
+theorem finite_width_bound_with_allowances (steps : List AllowanceStep) (initial : Int)
+    (allowed : AllowanceAdmissible steps) :
+    initial + totalWidthChange (steps.map AllowanceStep.step) ≤
+      initial - 4 * totalAdvance (steps.map AllowanceStep.step) + totalAllowance steps := by
+  have netBound := finite_change_bound_of_local_bounds _ (net_local_bounds steps allowed)
+  have totals := allowance_totals steps
+  calc
+    initial + totalWidthChange (steps.map AllowanceStep.step) =
+        initial + (totalWidthChange (steps.map AllowanceStep.netChange) + totalAllowance steps) := by
+      rw [totals.2]
+    _ ≤ initial + (-(4 * totalAdvance (steps.map AllowanceStep.netChange)) + totalAllowance steps) :=
+      Int.add_le_add_left (Int.add_le_add_right netBound _) _
+    _ = initial - 4 * totalAdvance (steps.map AllowanceStep.step) + totalAllowance steps := by
+      rw [totals.1, Int.sub_eq_add_neg, Int.add_assoc]
+
+/-- Cycle 14's worked example in units of one eighth. -/
+private def allowanceExample : List AllowanceStep :=
+  [⟨⟨1, -4⟩, 0⟩, ⟨⟨0, 2⟩, 2⟩, ⟨⟨1, -4⟩, 0⟩, ⟨⟨0, 1⟩, 1⟩, ⟨⟨1, -4⟩, 0⟩]
+
+theorem allowance_example_admissible : AllowanceAdmissible allowanceExample := by
+  simp only [allowanceExample, AllowanceAdmissible] <;> decide
+
+theorem allowance_example_values :
+    8 + totalAdvance (allowanceExample.map AllowanceStep.step) = 11 ∧
+    totalAllowance allowanceExample = 3 ∧
+    16 + totalWidthChange (allowanceExample.map AllowanceStep.step) = 7 ∧
+    16 - 4 * totalAdvance (allowanceExample.map AllowanceStep.step) + totalAllowance allowanceExample = 7 :=
+  ⟨rfl, rfl, rfl, rfl⟩
+
+theorem allowance_example_bound : (7 : Int) ≤ 7 :=
+  finite_width_bound_with_allowances allowanceExample 16 allowance_example_admissible
+
+/-- Dropping the allowances leaves a false endpoint bound for the same sequence. -/
+theorem zero_allowance_variant_rejected :
+    ¬ (16 + totalWidthChange (allowanceExample.map AllowanceStep.step) ≤
+      16 - 4 * totalAdvance (allowanceExample.map AllowanceStep.step)) := by
+  change ¬ ((7 : Int) ≤ 4)
+  fail_if_success
+    have : (7 : Int) ≤ 4 := by decide
+  decide
+
+#print axioms finite_width_bound_with_allowances
+#print axioms allowance_example_admissible
+#print axioms allowance_example_values
+#print axioms allowance_example_bound
+#print axioms zero_allowance_variant_rejected
+
 end PoincareResearch.FiniteRestarts

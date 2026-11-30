@@ -26,4 +26,5 @@ The Poincaré conjecture is settled. Grigori Perelman solved it in three preprin
 - [Two restarts as five steps](two-restart-comparison.md) compares the earlier width model with the finite-sequence calculation.
 - [Two-restart comparison in Lean](two-restart-lean.md) derives the earlier bound from the finite-sequence induction.
 - [Allow a small rise at each restart](restart-allowances.md) shows how the model keeps track of two specified allowances.
+- [Restart allowances in Lean](restart-allowances-lean.md) checks the finite-list comparison and the false zero-allowance bound.
 - [Licence](LICENSE.md) covers the original notes and code.
